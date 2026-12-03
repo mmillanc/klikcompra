@@ -8,8 +8,9 @@ export default function SiteFooter() {
         </div>
         <div className="footer-column">
           <strong>DESCUBRE</strong>
-          <a href="/#categorias">Categorías</a>
+          <a href="/categorias">Categorías</a>
           <a href="/#productos">Productos</a>
+          <a href="/buscar">Buscar</a>
           <a href="/#nosotros">Sobre KlikCompra</a>
         </div>
         <div className="footer-column">

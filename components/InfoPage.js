@@ -13,7 +13,6 @@ export default function InfoPage({ eyebrow, title, intro, notice, children }) {
             <span className="section-kicker">{eyebrow}</span>
             <h1>{title}</h1>
             <p>{intro}</p>
-            <span className="info-hero-mark" aria-hidden="true">✳</span>
           </div>
         </div>
         <div className="container info-layout">
