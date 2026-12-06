@@ -30,7 +30,7 @@ export default function SiteHeader() {
   return (
     <>
       <div className="announcement">
-        Descubre cursos y recursos digitales a tu ritmo
+        Descubre herramientas y conocimientos para avanzar
       </div>
       <header className="header" ref={headerRef}>
         <div className="header-inner container">
@@ -41,15 +41,17 @@ export default function SiteHeader() {
             <a href="/" onClick={() => setMenuOpen(false)}>Inicio</a>
             <a href="/categorias" onClick={() => setMenuOpen(false)}>Categorías</a>
             <a href="/#productos" onClick={() => setMenuOpen(false)}>Productos</a>
+            <a href="/guias" onClick={() => setMenuOpen(false)}>Guías</a>
             <a href="/como-funciona" onClick={() => setMenuOpen(false)}>Cómo funciona</a>
             <a href="/preguntas-frecuentes" onClick={() => setMenuOpen(false)}>Ayuda</a>
           </nav>
           <form className="header-search" action="/buscar" role="search">
-            <label className="sr-only" htmlFor="header-search">Buscar productos y categorías</label>
-            <input id="header-search" name="q" type="search" placeholder="Buscar..." maxLength={120} />
+            <label className="sr-only" htmlFor="header-search">Buscar productos, categorías y guías</label>
+            <input id="header-search" name="q" type="search" placeholder="Buscar cursos o temas" maxLength={120} />
             <button type="submit" aria-label="Buscar"><Search size={18} /></button>
           </form>
           <a className="mobile-search" href="/buscar" aria-label="Ir a búsqueda"><Search size={21} /></a>
+          <a className="header-catalog" href="/#productos"><span>Explorar </span>catálogo</a>
           <button ref={menuButtonRef} className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} aria-controls="main-navigation">
             {menuOpen ? <X size={23} /> : <Menu size={23} />}
           </button>

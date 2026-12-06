@@ -4,13 +4,14 @@ export default function SiteFooter() {
       <div className="container footer-main">
         <div className="footer-brand">
           <a href="/" className="logo footer-logo" aria-label="KlikCompra, inicio">klik<span>compra</span><i>.</i></a>
-          <p>Un espacio para descubrir ideas<br />que te mueven hacia adelante.</p>
+          <p>Descubre herramientas y conocimientos<br />para avanzar.</p>
         </div>
         <div className="footer-column">
           <strong>DESCUBRE</strong>
           <a href="/categorias">Categorías</a>
           <a href="/#productos">Productos</a>
           <a href="/buscar">Buscar</a>
+          <a href="/guias">Guías</a>
           <a href="/#nosotros">Sobre KlikCompra</a>
         </div>
         <div className="footer-column">
@@ -23,6 +24,7 @@ export default function SiteFooter() {
           <strong>INFORMACIÓN</strong>
           <a href="/privacidad">Privacidad</a>
           <a href="/terminos">Términos y afiliación</a>
+          <a href="/criterios-editoriales">Criterios editoriales</a>
         </div>
       </div>
       <div className="container footer-bottom">

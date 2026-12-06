@@ -3,6 +3,7 @@ import InfoPage from "../../components/InfoPage";
 export const metadata = {
   title: "Cómo funciona | KlikCompra",
   description: "Conoce cómo descubrir productos digitales y qué revisar antes de comprar.",
+  alternates: { canonical: "/como-funciona" },
 };
 
 export default function ComoFunciona() {
@@ -11,12 +12,12 @@ export default function ComoFunciona() {
       <section className="info-section">
         <span className="info-number">01 / DESCUBRE</span>
         <h2>Encuentra algo que conecte contigo.</h2>
-        <p>Explora las categorías y revisa las descripciones para conocer cada propuesta. Actualmente el catálogo contiene productos de ejemplo y no permite realizar compras.</p>
+        <p>Explora las categorías y revisa las descripciones para conocer cada propuesta. Las fichas identificadas como ejemplos no están disponibles para comprar.</p>
       </section>
       <section className="info-section">
         <span className="info-number">02 / INFÓRMATE</span>
         <h2>Revisa los detalles antes de decidir.</h2>
-        <p>Cuando se incorporen productos reales, sus enlaces podrán dirigirte a Hotmart o a la página del productor. Allí podrás revisar el precio vigente, el contenido, las condiciones de acceso y la política de devolución aplicable antes de comprar.</p>
+        <p>Los enlaces de productos podrán dirigirte a Hotmart o a la página del productor. Allí podrás revisar el precio vigente, el contenido, las condiciones de acceso y la política de devolución aplicable antes de comprar.</p>
       </section>
       <section className="info-section">
         <span className="info-number">03 / ELIGE</span>

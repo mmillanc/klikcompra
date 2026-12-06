@@ -1,10 +1,11 @@
 import CatalogLayout from "../../components/CatalogLayout";
 import CategoryCard from "../../components/CategoryCard";
-import { categories } from "../../data/catalog";
+import { categories, isPublishedProduct, products } from "../../data/catalog";
 
 export const metadata = {
   title: "Categorías | KlikCompra",
   description: "Explora categorías de cursos y recursos digitales en KlikCompra.",
+  alternates: { canonical: "/categorias" },
 };
 
 export default function Categorias() {
@@ -16,7 +17,7 @@ export default function Categorias() {
       <div className="category-grid">
         {categories.map((category, index) => <CategoryCard key={category.slug} category={category} index={index} />)}
       </div>
-      <p className="catalog-disclaimer">El catálogo actual contiene productos de ejemplo y no permite realizar compras.</p>
+      {products.some((product) => !isPublishedProduct(product)) && <p className="catalog-disclaimer">Los productos identificados como ejemplos no están disponibles para comprar.</p>}
     </CatalogLayout>
   );
 }

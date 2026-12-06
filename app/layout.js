@@ -1,9 +1,11 @@
 import "./globals.css";
+import { siteUrl } from "../data/site";
 
 export const metadata = {
-  title: "KlikCompra | Ideas para aprender y crecer",
+  metadataBase: new URL(siteUrl),
+  title: "KlikCompra | Herramientas y conocimientos para avanzar",
   description:
-    "Descubre cursos y recursos digitales para aprender, crear y dar el siguiente paso.",
+    "Descubre cursos, herramientas y recursos digitales para aprender, desarrollar tus habilidades y avanzar.",
 };
 
 export default function RootLayout({ children }) {

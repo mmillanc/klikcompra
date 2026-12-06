@@ -1,20 +1,12 @@
-import { ArrowUpRight, BriefcaseBusiness, Heart, Lightbulb, Palette } from "lucide-react";
-
-const icons = {
-  negocios: BriefcaseBusiness,
-  bienestar: Heart,
-  creatividad: Palette,
-  "desarrollo-personal": Lightbulb,
-};
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 export default function CategoryCard({ category, index }) {
-  const Icon = icons[category.slug];
-
   return (
     <a href={`/categorias/${category.slug}`} className={`category-card category-${(index % 4) + 1}`}>
-      <span className="category-icon"><Icon size={23} strokeWidth={1.6} /></span>
+      {category.image && <Image className="category-image" src={category.image} alt="" fill sizes="(max-width: 900px) 50vw, 25vw" />}
       <span className="category-name">{category.name}</span>
-      <ArrowUpRight className="category-arrow" size={18} />
+      <ArrowUpRight className="category-arrow" size={18} aria-hidden="true" />
     </a>
   );
 }
