@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function Guias() {
   return (
-    <CatalogLayout breadcrumbs={[{ label: "Guías" }]} eyebrow="INFORMACIÓN PARA DECIDIR" title="Guías para dar el siguiente paso." description="Ideas y preguntas prácticas para ayudarte a elegir recursos digitales según tus necesidades.">
+    <CatalogLayout breadcrumbs={[{ label: "Guías" }]} canonicalPath="/guias" eyebrow="INFORMACIÓN PARA DECIDIR" title="Guías para dar el siguiente paso." description="Ideas y preguntas prácticas para ayudarte a elegir recursos digitales según tus necesidades.">
       <div className="guide-grid">{guides.map((guide) => <GuideCard key={guide.slug} guide={guide} />)}</div>
     </CatalogLayout>
   );

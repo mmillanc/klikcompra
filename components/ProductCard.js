@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { findCategory, isPublishedProduct } from "../data/catalog";
 
@@ -7,7 +8,7 @@ export default function ProductCard({ product }) {
   return (
     <article className="product-card">
       <div className="product-image">
-        <img src={product.image} alt={product.imageAlt} loading="lazy" />
+        <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 480px) 100vw, (max-width: 1000px) 50vw, 25vw" />
         <span className="product-tag">{category?.name}</span>
       </div>
       <div className="product-content">

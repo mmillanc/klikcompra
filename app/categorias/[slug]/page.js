@@ -29,7 +29,7 @@ export default async function Categoria({ params }) {
   const relatedGuides = guidesForCategory(slug);
 
   return (
-    <CatalogLayout breadcrumbs={[{ label: "Categorías", href: "/categorias" }, { label: category.name }]} eyebrow="EXPLORA POR CATEGORÍA" title={category.name} description={category.description}>
+    <CatalogLayout breadcrumbs={[{ label: "Categorías", href: "/categorias" }, { label: category.name }]} canonicalPath={`/categorias/${category.slug}`} eyebrow="EXPLORA POR CATEGORÍA" title={category.name} description={category.description}>
       <div className="section-heading">
         <div><span className="section-kicker">UNA SELECCIÓN PARA TI</span><h2>Ideas para descubrir.</h2><p>Explora los recursos de esta categoría.</p></div>
       </div>

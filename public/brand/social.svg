@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#243b53"/>
+  <rect x="84" y="74" width="98" height="98" rx="15" fill="#dce9e3"/>
+  <path d="M111 94h12v30l20-22h16l-23 24 25 29h-16l-22-25v25h-12z" fill="#243b53"/>
+  <text x="205" y="144" fill="#f8f6f0" font-family="sans-serif" font-size="67" font-weight="700" letter-spacing="-4">klik<tspan fill="#dce9e3">compra</tspan>.</text>
+  <path d="M84 228h1032" stroke="#647b89" stroke-width="2"/>
+  <text x="84" y="350" fill="#f8f6f0" font-family="sans-serif" font-size="55" font-weight="700" letter-spacing="-1">Descubre herramientas</text>
+  <text x="84" y="427" fill="#f8f6f0" font-family="sans-serif" font-size="55" font-weight="700" letter-spacing="-1">y conocimientos para avanzar.</text>
+  <text x="86" y="542" fill="#dce5e6" font-family="sans-serif" font-size="24">CURSOS · HERRAMIENTAS · RECURSOS DIGITALES</text>
+</svg>

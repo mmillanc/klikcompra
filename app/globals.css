@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
-
 :root {
   --color-primary: #243b53;
   --color-card-title: #000000;
@@ -29,7 +27,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--cream); color: var(--ink); font-family: "DM Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font-dm-sans), sans-serif; -webkit-font-smoothing: antialiased; }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
@@ -39,7 +37,7 @@ button { cursor: pointer; }
 .announcement { min-height: 34px; background: var(--color-sage); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--color-primary); }
 .header { position: relative; z-index: 10; background: var(--cream); }
 .header-inner { height: 88px; display: flex; align-items: center; gap: 18px; }
-.logo { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -.09em; white-space: nowrap; }
+.logo { font-family: var(--font-manrope), sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -.09em; white-space: nowrap; }
 .logo span { color: var(--color-sage-text); }
 .logo i { color: var(--coral); font-style: normal; }
 .nav { display: flex; align-items: center; gap: 20px; margin-left: auto; }
@@ -59,7 +57,7 @@ button { cursor: pointer; }
 .hero-copy { position: relative; z-index: 2; padding: 80px 20px 80px 72px; align-self: center; }
 .section-kicker { font-size: 10px; font-weight: 800; letter-spacing: .16em; }
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { font-family: "Manrope", sans-serif; }
+h1, h2, h3 { font-family: var(--font-manrope), sans-serif; }
 .hero h1 { max-width: 590px; margin: 0 0 20px; font-size: clamp(43px, 4.5vw, 64px); line-height: 1.08; letter-spacing: -.055em; font-weight: 700; }
 .hero h1 em, .feature-copy h2 em { font-family: Georgia, serif; font-weight: 400; }
 .hero h1 em { color: var(--color-sand); }
@@ -76,13 +74,13 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .hero-editorial-label { position: absolute; top: 24px; left: 30px; color: var(--color-sage-text); font-size: 10px; letter-spacing: .13em; font-weight: 700; }
 .hero-device { position: absolute; top: 60px; left: 8%; width: 74%; min-height: 240px; padding: 19px; background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: 0 14px 30px var(--color-shadow); }
 .hero-device-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--color-border); padding-bottom: 14px; color: var(--color-primary); }
-.hero-device-top > span:first-child { font-family: "Manrope", sans-serif; font-size: 14px; font-weight: 800; letter-spacing: -.08em; }
+.hero-device-top > span:first-child { font-family: var(--font-manrope), sans-serif; font-size: 14px; font-weight: 800; letter-spacing: -.08em; }
 .hero-device-top > span:first-child span { color: var(--color-sage-text); }
 .hero-device-top > span:last-child { font-size: 8px; letter-spacing: .08em; color: var(--color-text-secondary); }
 .hero-device-content { display: grid; grid-template-columns: 1fr .8fr; gap: 16px; padding: 22px 0; }
 .hero-device-copy { color: var(--color-primary); }
 .hero-device-copy > span { display: block; color: var(--color-sage-text); font-size: 8px; letter-spacing: .11em; font-weight: 700; }
-.hero-device-copy strong { display: block; margin-top: 12px; font-family: "Manrope", sans-serif; font-size: clamp(16px, 1.6vw, 21px); line-height: 1.25; letter-spacing: -.04em; }
+.hero-device-copy strong { display: block; margin-top: 12px; font-family: var(--font-manrope), sans-serif; font-size: clamp(16px, 1.6vw, 21px); line-height: 1.25; letter-spacing: -.04em; }
 .hero-device-rule { width: 35px; height: 3px; margin-top: 15px; background: var(--color-accent); }
 .hero-book { display: flex; flex-direction: column; justify-content: space-between; min-height: 115px; padding: 16px; background: var(--color-sand); color: var(--color-primary); }
 .hero-book span { font-size: 8px; font-weight: 700; letter-spacing: .08em; line-height: 1.5; }
@@ -90,7 +88,7 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .hero-device-bottom span { padding: 7px 8px; background: var(--color-background); }
 .hero-paper { position: absolute; right: 6%; bottom: 29px; width: 42%; min-height: 150px; padding: 17px; background: var(--color-blue-soft); color: var(--color-primary); box-shadow: 0 10px 24px var(--color-shadow); }
 .hero-paper > span { display: block; font-size: 8px; letter-spacing: .1em; font-weight: 700; }
-.hero-paper strong { display: block; margin-top: 10px; font-family: "Manrope", sans-serif; font-size: 19px; line-height: 1.2; letter-spacing: -.04em; }
+.hero-paper strong { display: block; margin-top: 10px; font-family: var(--font-manrope), sans-serif; font-size: 19px; line-height: 1.2; letter-spacing: -.04em; }
 .hero-paper svg { position: absolute; right: 16px; bottom: 16px; }
 
 .section { padding-top: 94px; padding-bottom: 94px; }
@@ -107,7 +105,7 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .category-image { object-fit: cover; transition: transform .3s; }
 .category-card:hover .category-image { transform: scale(1.04); }
 .category-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 85%), rgb(0 0 0 / 10%) 58%, transparent); }
-.category-name { position: relative; z-index: 1; max-width: calc(100% - 28px); font-family: "Manrope", sans-serif; font-size: 17px; line-height: 1.3; font-weight: 800; }
+.category-name { position: relative; z-index: 1; max-width: calc(100% - 28px); font-family: var(--font-manrope), sans-serif; font-size: 17px; line-height: 1.3; font-weight: 800; }
 .category-arrow { position: absolute; z-index: 1; right: 21px; bottom: 22px; }
 
 .products-section { background: color-mix(in srgb, var(--color-sage) 36%, var(--color-surface)); }
@@ -135,12 +133,13 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .product-content h3 a:hover, .product-detail-link:hover { color: var(--color-accent-text); }
 .product-detail-link { display: inline-flex; align-items: center; gap: 4px; color: var(--color-primary); font-weight: 700; }
 .catalog-disclaimer { color: var(--color-text-secondary); font-size: 11px; line-height: 1.6; margin-top: 20px; }
+.featured-catalog-link { margin-top: 20px; white-space: normal; }
 .empty-state { padding: 45px; text-align: center; color: var(--color-muted); background: var(--color-surface); border-radius: 5px; font-size: 13px; }
 .empty-state p { margin: 12px 0; }.empty-state button { border: 0; background: transparent; text-decoration: underline; color: var(--ink); font-weight: 700; }
 
 .feature-section { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; align-items: center; }
 .feature-art { min-height: 330px; position: relative; overflow: hidden; background: var(--color-sand); border-radius: 5px; padding: 45px; display: flex; align-items: center; }
-.feature-art > span { position: relative; font-family: "Manrope", sans-serif; font-size: clamp(38px, 4.5vw, 64px); line-height: .95; font-weight: 800; letter-spacing: -.06em; }
+.feature-art > span { position: relative; font-family: var(--font-manrope), sans-serif; font-size: clamp(38px, 4.5vw, 64px); line-height: .95; font-weight: 800; letter-spacing: -.06em; }
 .feature-art em { font-family: Georgia, serif; font-weight: 400; color: var(--color-accent-text); }
 .feature-copy h2 { max-width: 480px; margin: 17px 0 20px; }
 .feature-copy > p { color: var(--muted); font-size: 14px; line-height: 1.8; max-width: 480px; }
@@ -165,7 +164,7 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 .trust-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; padding-top: 95px; padding-bottom: 10px; }
-.trust-intro h2 { max-width: 350px; margin: 14px 0; font-family: "Manrope", sans-serif; font-size: clamp(30px, 3vw, 42px); letter-spacing: -.055em; line-height: 1.16; }
+.trust-intro h2 { max-width: 350px; margin: 14px 0; font-family: var(--font-manrope), sans-serif; font-size: clamp(30px, 3vw, 42px); letter-spacing: -.055em; line-height: 1.16; }
 .trust-intro h2 em { font-family: Georgia, serif; font-weight: 400; color: var(--color-accent-text); }
 .trust-intro > p { color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 330px; margin-bottom: 22px; }
 .trust-items { display: grid; gap: 0; }
@@ -186,6 +185,7 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .guide-card h3 a:hover { color: var(--color-accent-text); }
 .guide-card p { margin-bottom: 20px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.7; }
 .guide-article { max-width: 760px; }
+.guide-dates { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 28px; color: var(--color-text-secondary); font-size: 12px; line-height: 1.6; }
 .guide-article-section { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--color-border); }
 .guide-article-section h2, .guide-related h2 { margin-bottom: 14px; font-size: 24px; line-height: 1.3; letter-spacing: -.04em; }
 .guide-article-section p, .guide-article-section li { color: var(--color-text-secondary); font-size: 15px; line-height: 1.8; }
@@ -230,7 +230,7 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .catalog-hero p { max-width: 650px; color: var(--color-primary); font-size: 15px; line-height: 1.7; }
 .catalog-page-content { min-height: 270px; padding-top: 65px; padding-bottom: 50px; }
 .product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; }
-.product-detail-image { height: 380px; overflow: hidden; border-radius: 8px; background: var(--color-sage); }
+.product-detail-image { position: relative; height: 380px; overflow: hidden; border-radius: 8px; background: var(--color-sage); }
 .product-detail-image img { width: 100%; height: 100%; object-fit: cover; }
 .detail-label { color: var(--color-sage-text); font-weight: 700; font-size: 10px; letter-spacing: .12em; }
 .product-detail-copy h2 { max-width: 480px; margin: 14px 0; font-size: clamp(25px, 3vw, 38px); letter-spacing: -.05em; line-height: 1.2; }
@@ -252,7 +252,7 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .product-commercial { padding: 28px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); }
 .commercial-price { display: grid; gap: 5px; margin: 22px 0; padding-bottom: 20px; border-bottom: 1px solid var(--color-border); }
 .commercial-price span, .commercial-price small { color: var(--color-text-secondary); font-size: 12px; }
-.commercial-price strong { color: var(--color-primary); font-family: "Manrope", sans-serif; font-size: 25px; }
+.commercial-price strong { color: var(--color-primary); font-family: var(--font-manrope), sans-serif; font-size: 25px; }
 .commercial-detail { margin-bottom: 18px; }
 .commercial-unavailable { margin-top: 18px; font-weight: 700; }
 .affiliate-action { margin: 24px 0; }

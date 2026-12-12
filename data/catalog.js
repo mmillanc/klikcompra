@@ -10,6 +10,7 @@ export const products = [
   {
     slug: "de-idea-a-negocio-digital",
     status: "example",
+    featured: true,
     title: "De idea a negocio digital",
     description: "Una guía para darle forma a ese proyecto que tienes en mente.",
     category: "negocios",
@@ -21,6 +22,7 @@ export const products = [
   {
     slug: "haz-espacio-para-ti",
     status: "example",
+    featured: true,
     title: "Haz espacio para ti",
     description: "Pequeñas prácticas para crear una rutina con más bienestar.",
     category: "bienestar",
@@ -32,6 +34,7 @@ export const products = [
   {
     slug: "crea-contenido-con-intencion",
     status: "example",
+    featured: true,
     title: "Crea contenido con intención",
     description: "Ideas y herramientas para comunicar lo que te apasiona.",
     category: "creatividad",
@@ -43,6 +46,7 @@ export const products = [
   {
     slug: "un-paso-mas-cerca-de-tus-metas",
     status: "example",
+    featured: true,
     title: "Un paso más cerca de tus metas",
     description: "Recursos prácticos para avanzar a tu propio ritmo.",
     category: "desarrollo-personal",
@@ -63,6 +67,17 @@ export function findCategory(slug) {
 
 export function isPublishedProduct(product) {
   return product.status === "published";
+}
+
+export function featuredProducts(catalog = products) {
+  return catalog.filter((product) => product.featured === true);
+}
+
+export function relatedProductsFor(product, catalog = products) {
+  const candidates = catalog.filter((item) => item.slug !== product.slug && isPublishedProduct(item));
+  const sameCategory = candidates.filter((item) => item.category === product.category);
+  const otherCategories = candidates.filter((item) => item.category !== product.category);
+  return [...sameCategory, ...otherCategories].slice(0, 3);
 }
 
 export function productDetailsFor(product) {

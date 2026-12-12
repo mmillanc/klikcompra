@@ -64,6 +64,18 @@ export function guidesForCategory(categorySlug) {
   return guides.filter((guide) => guide.categorySlugs.includes(categorySlug));
 }
 
+function validDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== value ? undefined : value;
+}
+
+export function guideDates(guide) {
+  const publishedAt = validDate(guide.publishedAt);
+  const updatedAt = validDate(guide.updatedAt);
+  return { publishedAt, updatedAt: publishedAt && updatedAt && updatedAt < publishedAt ? undefined : updatedAt };
+}
+
 export function matchesGuide(guide, query) {
   const text = normalizeSearch([guide.title, guide.description, ...guide.sections.map((section) => section.title)].join(" "));
   return normalizeSearch(query).split(/\s+/).filter(Boolean).every((term) => text.includes(term));

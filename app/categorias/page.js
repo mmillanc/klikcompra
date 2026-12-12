@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function Categorias() {
   return (
-    <CatalogLayout breadcrumbs={[{ label: "Categorías" }]} eyebrow="EXPLORA A TU MANERA" title="Encuentra tu categoría." description="Elige un tema para descubrir ideas y recursos digitales.">
+    <CatalogLayout breadcrumbs={[{ label: "Categorías" }]} canonicalPath="/categorias" eyebrow="EXPLORA A TU MANERA" title="Encuentra tu categoría." description="Elige un tema para descubrir ideas y recursos digitales.">
       <div className="section-heading">
         <div><span className="section-kicker">UNA IDEA PARA CADA INTERÉS</span><h2>¿Por dónde quieres empezar?</h2></div>
       </div>

@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -9,25 +6,19 @@ import {
   BookOpen,
   Compass,
   FileText,
-  Search,
   ExternalLink,
 } from "lucide-react";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import CategoryCard from "./CategoryCard";
-import ProductCard from "./ProductCard";
+import ProductCatalog from "./ProductCatalog";
 import GuideCard from "./GuideCard";
-import { categories, isPublishedProduct, matchesProduct, products } from "../data/catalog";
+import { categories, featuredProducts, isPublishedProduct } from "../data/catalog";
 import { guides } from "../data/guides";
 
 export default function Storefront() {
-  const [category, setCategory] = useState("todos");
-  const [search, setSearch] = useState("");
-  const hasExamples = products.some((product) => !isPublishedProduct(product));
-  const filteredProducts = products.filter((product) => {
-    const matchesCategory = category === "todos" || product.category === category;
-    return matchesCategory && matchesProduct(product, search);
-  });
+  const featured = featuredProducts();
+  const hasExamples = featured.some((product) => !isPublishedProduct(product));
 
   return (
     <>
@@ -72,22 +63,12 @@ export default function Storefront() {
         <section className="products-section section" id="productos">
           <div className="container">
             <div className="section-heading product-heading">
-              <div><span className="section-kicker">UNA SELECCIÓN PARA TI</span><h2>Ideas que inspiran <span className="accent">acción.</span></h2><p>Explora posibilidades para aprender, crear y crecer.</p></div>
+              <div><span className="section-kicker">PRODUCTOS DESTACADOS</span><h2>Ideas que inspiran <span className="accent">acción.</span></h2><p>Explora una selección de recursos para aprender, crear y crecer.</p></div>
               {hasExamples && <span className="sample-note">Incluye contenido de ejemplo</span>}
             </div>
-            <div className="catalog-controls">
-              <div className="filter-list" aria-label="Filtrar por categoría">
-                {[{ slug: "todos", name: "Todos" }, ...categories].map(({ slug, name }) => (
-                  <button key={slug} className={category === slug ? "filter active" : "filter"} aria-pressed={category === slug} onClick={() => setCategory(slug)}>{name}</button>
-                ))}
-              </div>
-              <label className="search"><Search size={18} /><span className="sr-only">Buscar productos</span><input type="search" placeholder="Buscar producto o tema..." value={search} onChange={(event) => setSearch(event.target.value)} /></label>
-            </div>
-            <div className="product-grid">
-              {filteredProducts.map((product) => <ProductCard key={product.slug} product={product} />)}
-            </div>
-            {filteredProducts.length === 0 && <div className="empty-state"><Search size={24} /><p>No encontramos resultados. Prueba con otra búsqueda o categoría.</p><button onClick={() => { setSearch(""); setCategory("todos"); }}>Ver todos los productos</button></div>}
+            <ProductCatalog categories={categories} products={featured} />
             {hasExamples && <p className="catalog-disclaimer">Las fichas identificadas como productos de ejemplo no están disponibles para comprar.</p>}
+            <a className="text-link featured-catalog-link" href="/categorias">Explorar todos los productos por categoría <ArrowRight size={16} /></a>
           </div>
         </section>
 

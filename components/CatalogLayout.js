@@ -1,12 +1,15 @@
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import Breadcrumbs from "./Breadcrumbs";
+import JsonLd from "./JsonLd";
+import { breadcrumbSchema } from "../data/seo";
 
-export default function CatalogLayout({ breadcrumbs, eyebrow, title, description, children }) {
+export default function CatalogLayout({ breadcrumbs, canonicalPath, eyebrow, title, description, children }) {
   return (
     <>
       <SiteHeader />
       <main>
+        {canonicalPath && <JsonLd data={breadcrumbSchema(breadcrumbs, canonicalPath)} />}
         <div className="catalog-hero">
           <div className="container">
             <Breadcrumbs items={breadcrumbs} />

@@ -1,10 +1,12 @@
 import { ArrowRight, Check } from "lucide-react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import CatalogLayout from "../../../components/CatalogLayout";
 import ProductCard from "../../../components/ProductCard";
 import GuideCard from "../../../components/GuideCard";
-import { affiliateUrlFor, findCategory, isPublishedProduct, productDetailsFor, products } from "../../../data/catalog";
+import { affiliateUrlFor, findCategory, isPublishedProduct, productDetailsFor, products, relatedProductsFor } from "../../../data/catalog";
 import { guides } from "../../../data/guides";
+import { socialMetadata } from "../../../data/seo";
 
 export function generateStaticParams() {
   return products.map(({ slug }) => ({ slug }));
@@ -18,6 +20,13 @@ export async function generateMetadata({ params }) {
     title: `${product.title} | KlikCompra`,
     description: product.description,
     alternates: { canonical: `/productos/${product.slug}` },
+    ...socialMetadata({
+      title: `${product.title}${isPublishedProduct(product) ? "" : " (ejemplo)"} | KlikCompra`,
+      description: `${isPublishedProduct(product) ? "" : "Producto de ejemplo. "}${product.description}`,
+      path: `/productos/${product.slug}`,
+      image: product.image,
+      imageAlt: product.imageAlt,
+    }),
     ...(!isPublishedProduct(product) && { robots: { index: false, follow: true } }),
   };
 }
@@ -30,18 +39,19 @@ export default async function Producto({ params }) {
   const isPublished = isPublishedProduct(product);
   const affiliateUrl = affiliateUrlFor(product);
   const details = productDetailsFor(product);
-  const related = products.filter((item) => item.slug !== slug).slice(0, 3);
+  const related = relatedProductsFor(product);
   const relatedGuides = guides.filter((guide) => product.guideSlugs?.includes(guide.slug));
 
   return (
     <CatalogLayout
       breadcrumbs={[{ label: "Categorías", href: "/categorias" }, { label: category.name, href: `/categorias/${category.slug}` }, { label: product.title }]}
+      canonicalPath={`/productos/${product.slug}`}
       eyebrow={`${category.name.toLocaleUpperCase("es")} / ${product.format.toLocaleUpperCase("es")}`}
       title={product.title}
       description={product.description}
     >
       <div className="product-detail">
-        <div className="product-detail-image"><img src={product.image} alt={product.imageAlt} /></div>
+        <div className="product-detail-image"><Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 900px) 100vw, 50vw" /></div>
         <div className="product-detail-copy">
           {isPublished ? (
             <>
@@ -103,10 +113,10 @@ export default async function Producto({ params }) {
         </aside>
       </div>
       {relatedGuides.length > 0 && <section className="guide-related"><h2>Guías relacionadas</h2><div className="guide-grid">{relatedGuides.map((guide) => <GuideCard key={guide.slug} guide={guide} />)}</div></section>}
-      <section className="related-products">
+      {related.length > 0 && <section className="related-products">
         <div className="section-heading"><div><span className="section-kicker">SIGUE DESCUBRIENDO</span><h2>Otras ideas para ti.</h2></div></div>
         <div className="product-grid">{related.map((item) => <ProductCard key={item.slug} product={item} />)}</div>
-      </section>
+      </section>}
     </CatalogLayout>
   );
 }
