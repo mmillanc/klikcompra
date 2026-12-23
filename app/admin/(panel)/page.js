@@ -1,4 +1,5 @@
 import { Boxes, BookOpen, Layers } from "lucide-react";
+import Link from "next/link";
 import { requireAdmin } from "../../../lib/admin-auth";
 
 export default async function AdminHome() {
@@ -25,7 +26,7 @@ export default async function AdminHome() {
         </div>)}
       </div>
       {cards.some(({ result }) => result.error) && <p className="admin-notice" role="status">No fue posible consultar todos los datos. Comprueba que la migración de Supabase esté aplicada.</p>}
-      <section className="admin-stage"><div><p className="admin-eyebrow">PRIMERA ETAPA</p><h2>Preparando el catálogo.</h2><p>El sitio público continúa usando los datos actuales. En los siguientes pasos incorporaremos la edición de productos, categorías, guías e imágenes y su migración a Supabase.</p></div><a href="/" className="admin-stage-link">Ver sitio público <span aria-hidden="true">↗</span></a></section>
+      <section className="admin-stage"><div><p className="admin-eyebrow">EMPIEZA POR AQUÍ</p><h2>Prepara tus recomendaciones.</h2><p>Crea categorías y guarda productos como borradores. La web pública conserva sus contenidos actuales; estos borradores todavía no se publican.</p></div><Link href="/admin/productos" className="admin-stage-link">Ir a productos <span aria-hidden="true">↗</span></Link></section>
     </>
   );
 }

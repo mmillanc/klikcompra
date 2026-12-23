@@ -3,8 +3,11 @@ import CatalogLayout from "../../components/CatalogLayout";
 import CategoryCard from "../../components/CategoryCard";
 import ProductCard from "../../components/ProductCard";
 import GuideCard from "../../components/GuideCard";
-import { categories, isPublishedProduct, matchesCategory, matchesProduct, normalizeSearch, products } from "../../data/catalog";
+import { isPublishedProduct, matchesCategory, matchesProduct, normalizeSearch } from "../../data/catalog";
 import { guides, matchesGuide } from "../../data/guides";
+import { getPublicCatalog } from "../../lib/public-catalog";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Buscar | KlikCompra",
@@ -14,6 +17,7 @@ export const metadata = {
 
 export default async function Buscar({ searchParams }) {
   const params = await searchParams;
+  const { categories, products } = await getPublicCatalog();
   const rawQuery = Array.isArray(params.q) ? params.q[0] : params.q;
   const query = typeof rawQuery === "string" ? rawQuery.trim().slice(0, 120) : "";
   const normalizedQuery = normalizeSearch(query);

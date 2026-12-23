@@ -232,6 +232,20 @@ h1, h2, h3 { font-family: var(--font-manrope), sans-serif; }
 .product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; }
 .product-detail-image { position: relative; height: 380px; overflow: hidden; border-radius: 8px; background: var(--color-sage); }
 .product-detail-image img { width: 100%; height: 100%; object-fit: cover; }
+.product-image-placeholder { display: grid; place-items: center; height: 100%; color: var(--color-sage-text); font-size: 13px; font-weight: 700; }
+.rich-content { overflow-wrap: anywhere; }
+.rich-content > * { margin: 16px 0; }
+.rich-content h2 { font-size: 25px; }
+.rich-content h3 { font-size: 19px; }
+.rich-content ul, .rich-content ol { padding-left: 24px; color: var(--color-text-secondary); line-height: 1.8; }
+.rich-content blockquote { padding: 8px 20px; border-left: 3px solid var(--color-sage-text); background: #f1f6f3; }
+.rich-content a { color: var(--color-sage-text); text-decoration: underline; overflow-wrap: anywhere; }
+.rich-content img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.rich-content hr { border: 0; border-top: 1px solid var(--color-border); }
+.rich-table-wrap { overflow-x: auto; }
+.rich-content table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.rich-content th, .rich-content td { min-width: 100px; padding: 10px; border: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.rich-content th { background: #f1f6f3; }
 .detail-label { color: var(--color-sage-text); font-weight: 700; font-size: 10px; letter-spacing: .12em; }
 .product-detail-copy h2 { max-width: 480px; margin: 14px 0; font-size: clamp(25px, 3vw, 38px); letter-spacing: -.05em; line-height: 1.2; }
 .product-detail-copy > p, .detail-notice p { color: var(--color-text-secondary); font-size: 14px; line-height: 1.75; }

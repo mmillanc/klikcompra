@@ -2,16 +2,16 @@ import { notFound } from "next/navigation";
 import CatalogLayout from "../../../components/CatalogLayout";
 import ProductCard from "../../../components/ProductCard";
 import GuideCard from "../../../components/GuideCard";
-import { categories, findCategory, isPublishedProduct, products } from "../../../data/catalog";
+import { isPublishedProduct } from "../../../data/catalog";
 import { guidesForCategory } from "../../../data/guides";
+import { getPublicCatalog } from "../../../lib/public-catalog";
 
-export function generateStaticParams() {
-  return categories.map(({ slug }) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const category = findCategory(slug);
+  const { categories, products } = await getPublicCatalog();
+  const category = categories.find((item) => item.slug === slug);
   if (!category) return {};
   return {
     title: `${category.name} | KlikCompra`,
@@ -23,7 +23,8 @@ export async function generateMetadata({ params }) {
 
 export default async function Categoria({ params }) {
   const { slug } = await params;
-  const category = findCategory(slug);
+  const { categories, products } = await getPublicCatalog();
+  const category = categories.find((item) => item.slug === slug);
   if (!category) notFound();
   const categoryProducts = products.filter((product) => product.category === slug);
   const relatedGuides = guidesForCategory(slug);

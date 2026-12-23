@@ -1,0 +1,23 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Boxes, Layers, LayoutDashboard } from "lucide-react";
+
+const items = [
+  { href: "/admin", label: "Resumen", Icon: LayoutDashboard },
+  { href: "/admin/productos", label: "Productos", Icon: Boxes },
+  { href: "/admin/categorias", label: "Categorías", Icon: Layers },
+];
+
+export default function AdminNav() {
+  const pathname = usePathname();
+  return (
+    <nav className="admin-nav" aria-label="Administración">
+      {items.map(({ href, label, Icon }) => {
+        const active = pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`));
+        return <Link key={href} href={href} className={active ? "admin-nav-active" : undefined} aria-current={active ? "page" : undefined}><Icon size={18} aria-hidden="true" /> {label}</Link>;
+      })}
+    </nav>
+  );
+}

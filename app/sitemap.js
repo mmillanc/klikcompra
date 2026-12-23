@@ -1,8 +1,12 @@
-import { categories, isPublishedProduct, products } from "../data/catalog";
+import { isPublishedProduct } from "../data/catalog";
 import { guideDates, guides } from "../data/guides";
 import { siteUrl } from "../data/site";
+import { getPublicCatalog } from "../lib/public-catalog";
 
-export default function sitemap() {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap() {
+  const { categories, products } = await getPublicCatalog();
   const staticPaths = ["", "/categorias", "/guias", "/como-funciona", "/preguntas-frecuentes", "/contacto", "/criterios-editoriales"];
   const publishedProducts = products.filter(isPublishedProduct);
   const categoryPaths = categories

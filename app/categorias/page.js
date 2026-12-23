@@ -1,6 +1,9 @@
 import CatalogLayout from "../../components/CatalogLayout";
 import CategoryCard from "../../components/CategoryCard";
-import { categories, isPublishedProduct, products } from "../../data/catalog";
+import { isPublishedProduct } from "../../data/catalog";
+import { getPublicCatalog } from "../../lib/public-catalog";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Categorías | KlikCompra",
@@ -8,7 +11,8 @@ export const metadata = {
   alternates: { canonical: "/categorias" },
 };
 
-export default function Categorias() {
+export default async function Categorias() {
+  const { categories, products } = await getPublicCatalog();
   return (
     <CatalogLayout breadcrumbs={[{ label: "Categorías" }]} canonicalPath="/categorias" eyebrow="EXPLORA A TU MANERA" title="Encuentra tu categoría." description="Elige un tema para descubrir ideas y recursos digitales.">
       <div className="section-heading">

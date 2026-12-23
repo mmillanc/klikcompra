@@ -1,5 +1,8 @@
 import Storefront from "../components/Storefront";
 import { socialMetadata } from "../data/seo";
+import { getPublicCatalog } from "../lib/public-catalog";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -10,6 +13,7 @@ export const metadata = {
   }),
 };
 
-export default function Home() {
-  return <Storefront />;
+export default async function Home() {
+  const { categories, products } = await getPublicCatalog();
+  return <Storefront categories={categories} products={products} />;
 }

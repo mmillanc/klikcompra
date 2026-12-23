@@ -1,6 +1,6 @@
 # KlikCompra
 
-Primera propuesta de una vitrina de productos digitales construida con Next.js.
+Plataforma de descubrimiento y recomendaciones de recursos digitales construida con Next.js.
 
 ## Desarrollo
 
@@ -11,32 +11,13 @@ npm run dev
 
 Abre http://localhost:3000.
 
-Los productos, nombres e imágenes son demostrativos. Antes de publicar, reemplaza el catálogo en `data/catalog.js` por productos autorizados e información verificada. Los productos con `status: "example"` no tienen botones de compra y sus fichas no se indexan; una categoría solo se indexa cuando contiene algún producto publicado.
+El catálogo público consulta productos publicados de Supabase con una conexión anónima, sin utilizar la sesión administrativa. Si no hay ningún producto publicado, muestra los cuatro ejemplos de `data/catalog.js`; estos no tienen botones de compra y sus fichas no se indexan. Cuando hay publicaciones, se muestran en lugar de los ejemplos. Si se retira el último producto publicado, vuelven a aparecer los ejemplos.
 
-Para incorporar un producto real en `data/catalog.js`, utiliza `status: "published"`, indica un `slug` único, una categoría existente, nombre, descripción, formato, imagen y texto alternativo. Puedes añadir `topics` para la búsqueda, `affiliateUrl` con una URL HTTPS de afiliado y `priceLabel` solo si el precio está verificado y se mantiene actualizado. El enlace se muestra en la ficha del producto con aviso de afiliación; si no es válido, no aparece el botón de compra. Revisa también los derechos de uso de las imágenes y las condiciones del proveedor de alojamiento para uso comercial.
+Las categorías de demostración se conservan para mantener la navegación y los enlaces de las guías. Cuando existen productos publicados también aparecen las categorías activas de Supabase. Una categoría solo se indexa cuando contiene un producto publicado. La portada destaca únicamente los productos marcados como destacados; el buscador del encabezado busca en todo el catálogo.
 
-Los campos principales de cada producto son:
-
-- `slug`, `title`, `category` y `format`: identificador, nombre, categoría existente y tipo de recurso.
-- `image`, `imageAlt` y `description`: portada, texto alternativo y descripción breve.
-- `status`: usa `example` para contenido de muestra o `published` para una ficha real.
-- `featured`: usa `true` para incluirlo en la selección de la portada; `false` o su ausencia lo deja fuera de esa selección. La búsqueda y las páginas de categorías siguen mostrando productos no destacados.
-
-Los cuatro productos de muestra están marcados como destacados para conservar la portada actual. La búsqueda de esa sección solo filtra destacados; el buscador del encabezado busca en todo el catálogo. No existe un estado privado de borrador: los datos presentes en el archivo pueden ser visibles en el sitio, aunque no estén publicados como productos reales.
-
-Las portadas pueden guardarse en `public` y referenciarse con una ruta como `/productos/portada.jpg`. Para una URL externa, su dominio HTTPS debe estar autorizado en `images.remotePatterns` de `next.config.mjs`; actualmente solo se permite `images.unsplash.com`. Después de cambiar la configuración, reinicia el servidor y vuelve a desplegar. Las imágenes de terceros requieren autorización de uso y su disponibilidad depende del proveedor.
+Las fichas y el sitemap se consultan sin caché persistente para que una retirada o cambio de identificador deje de mostrarse sin redesplegar. Si Supabase está configurado pero falla la consulta, la aplicación no sustituye silenciosamente el catálogo real por ejemplos. Solo deben utilizarse información verificada e imágenes autorizadas; los enlaces comerciales llevan a la plataforma externa y muestran el aviso de afiliación.
 
 Las tipografías DM Sans y Manrope se descargan de Google durante la compilación mediante `next/font` y se sirven desde el propio sitio. El entorno de compilación necesita acceso a Google Fonts; los visitantes no descargan las fuentes directamente desde Google.
-
-En la ficha puedes añadir información propia y verificada mediante estos campos opcionales:
-
-- `overview`: descripción ampliada del producto.
-- `highlights`: lista de contenidos, módulos o recursos incluidos.
-- `audience`: a quién está dirigido.
-- `accessDetails`: modalidad y condiciones de acceso.
-- `paymentDetails` y `conditions`: modalidad de pago y condiciones relevantes.
-- `producer`: nombre del productor.
-- `priceVerifiedOn`: fecha de revisión del precio, como texto. Si no hay `priceLabel`, no se muestra.
 
 Los campos vacíos no generan datos ficticios. Antes de publicar, revisa el precio, las condiciones y el contenido con el productor y la plataforma de venta, y mantén esa información actualizada.
 
@@ -46,7 +27,7 @@ Las guías están en `data/guides.js`. Cada guía tiene un `slug` único, títul
 
 Puedes añadir `publishedAt` y `updatedAt` en formato `AAAA-MM-DD` cuando conozcas las fechas reales de publicación y actualización. Se mostrarán en la guía y en sus metadatos y datos estructurados; la fecha de actualización también se usa en el sitemap. No se generan fechas automáticamente y se omiten las fechas inválidas o una actualización anterior a la publicación.
 
-Para enlazar un producto real desde una guía y viceversa, añade al producto `guideSlugs` con los slugs correspondientes, por ejemplo `["como-elegir-un-curso-online"]`. Las guías solo muestran productos publicados vinculados explícitamente, nunca productos de ejemplo.
+Las relaciones administrables entre guías y productos aún no están conectadas; se incorporarán junto con la gestión de contenido. No se relacionan productos automáticamente ni se muestran ejemplos como recomendaciones reales.
 
 La URL canónica está en `data/site.js` y actualmente apunta a `https://klikcompra.cl`; compruébala al conectar el dominio. El sitemap incluye las guías y los productos publicados, pero excluye las fichas de ejemplo, las categorías que solo tienen ejemplos y las páginas legales en borrador. Los ejemplos y borradores conservan su indicación `noindex`. `robots.txt` permite el rastreo para que los buscadores puedan leer esa indicación. Esto facilita el SEO, pero no garantiza indexación ni posicionamiento.
 
@@ -60,9 +41,15 @@ Las páginas de privacidad y términos son borradores, no asesoría legal. Antes
 
 Para comprobar la búsqueda y la validación de enlaces: `npm test`.
 
-## Administrador: primera etapa
+## Administrador
 
-La ruta `/admin` está preparada para una sola cuenta administradora mediante Supabase Auth. En esta etapa ofrece inicio y cierre de sesión y un resumen de las tablas; todavía no permite editar contenido ni subir imágenes. El sitio público sigue leyendo `data/catalog.js` y `data/guides.js`: aplicar la migración no cambia ni publica el catálogo.
+La ruta `/admin` está preparada para una sola cuenta administradora mediante Supabase Auth. Permite crear categorías básicas y crear, buscar y editar productos en estado borrador. Cada producto necesita una categoría; si no existe ninguna, créala primero en `/admin/categorias`. Las categorías creadas están activas y son visibles mediante la API pública de Supabase, por lo que no deben contener información privada.
+
+Los formularios guardan información comercial y SEO opcional sin inventar precios ni condiciones. Los enlaces deben usar HTTPS. El editor visual permite redactar contenido estructurado, añadir imágenes y tablas, y guardar una portada. La vista previa privada muestra la última versión guardada con la misma presentación de la ficha pública; el enlace comercial está desactivado y la página no se indexa. Los cambios no guardados no aparecen en la vista previa.
+
+Para publicar se necesitan nombre, identificador distinto de los ejemplos, categoría activa, descripción, formato, portada con texto alternativo y enlace HTTPS de afiliado. El precio es opcional; si se indica, debe tener fecha de verificación. La información se valida en el servidor antes de cambiar el estado. Guardar un borrador no lo publica; el botón de publicar usa la última versión guardada y no incluye cambios pendientes en el formulario.
+
+Un producto publicado puede retirarse a borrador o archivarse. Para editarlo, primero se retira a borrador y se vuelve a publicar cuando esté revisado; un producto archivado también puede recuperarse como borrador. Las guías todavía proceden de `data/guides.js`, y la evaluación editorial y su administración quedan para etapas posteriores.
 
 Para configurarlo en un proyecto Supabase:
 
@@ -81,4 +68,25 @@ Para configurarlo en un proyecto Supabase:
 
 Las políticas RLS permiten leer el contenido publicado y reservan los borradores, las escrituras y las notas editoriales a la cuenta autorizada. Las notas internas se guardan en `product_editorial_reviews`, separadas de los productos públicos. La tabla `affiliate_clicks` está preparada pero no registra clics ni permite inserciones públicas; implementar medición requiere una decisión y revisión de privacidad posteriores.
 
-La migración prepara un bucket público `catalog-images` para imágenes JPEG, PNG y WebP de hasta 5 MB, con escritura restringida al administrador. Una imagen subida a ese bucket puede ser accesible públicamente incluso si el producto es borrador: no guardes allí documentos privados. Las pantallas de subida y la configuración de imágenes de Supabase para `next/image` se incorporarán cuando se implemente esa funcionalidad.
+La migración prepara un bucket público `catalog-images` para imágenes JPEG, PNG y WebP de hasta 5 MB, con escritura restringida al administrador. La subida va directamente del navegador a Supabase: el formulario comprueba la firma del archivo y el bucket limita el tamaño y el tipo MIME declarado, pero no realiza un análisis independiente de su contenido. Una imagen subida puede ser accesible públicamente incluso si el producto es borrador: no guardes allí documentos privados. La subida ocurre inmediatamente y quitar una imagen de la ficha no elimina el archivo; la limpieza de archivos sin uso queda pendiente. Las políticas del bucket remoto aún deben revisarse antes de utilizar esta función allí.
+
+### Pruebas locales aisladas
+
+El proyecto incluye una configuración de Supabase local en `supabase/config.jsonc`, con el identificador `klikcompra-local` y puertos propios. No está vinculada a un proyecto remoto. Requiere Docker Desktop en ejecución y Node.js 20 o posterior:
+
+```bash
+npm install
+npm run supabase:start
+```
+
+El primer inicio descarga las imágenes de Docker y aplica las migraciones a una base local nueva. La API queda en `http://127.0.0.1:55421` y Supabase Studio en `http://127.0.0.1:55423`. La pila local es solo para desarrollo y usa credenciales locales predeterminadas: no guardes allí datos privados reales ni la expongas a Internet. Docker puede publicar sus puertos en todas las interfaces de red; comprueba el firewall y usa una red de confianza.
+
+Para detener solo esta instancia y conservar sus datos locales, ejecuta `npx supabase stop --project-id klikcompra-local`. La configuración utiliza PostgreSQL 17; conviene confirmar la versión del proyecto remoto antes de depender de funciones específicas de una versión.
+
+Para conectar `npm run dev` a esa base, configura `.env.development.local` con la URL local y la clave pública local (`anon` o publishable), usando los mismos nombres de variables que `.env.example`. `npm run supabase:status` muestra los datos de conexión; su salida incluye también claves sensibles locales, por lo que no debe compartirse ni copiarse al repositorio. Nunca uses la clave `service_role` como variable `NEXT_PUBLIC_`.
+
+Next.js da prioridad a `.env.development.local` sobre `.env.local` en desarrollo, salvo que el proceso ya tenga esas variables definidas. Así se conserva `.env.local` sin cambios y `npm run dev` usa la base local. Reinicia cualquier servidor de desarrollo que estuviera abierto antes de crear el archivo. En cambio, `npm run build` y `npm start` usan el entorno de producción de Next.js y pueden usar `.env.local`: revisa sus variables antes de probar operaciones que modifiquen datos.
+
+La base local no contiene usuarios ni productos reales. Si quieres entrar al panel local, crea una cuenta de prueba en el Auth del Studio local y autoriza su UUID en `admin_users`, siguiendo el procedimiento anterior pero únicamente en el SQL Editor de Studio local. No uses credenciales de producción. No ejecutes comandos de reinicio o eliminación de datos sin revisar primero qué base y proyecto están seleccionados.
+
+Vercel Preview no puede conectarse a la base local de tu computador. Para probar el panel desplegado en Preview se necesita una instancia remota separada y sus variables específicas; no asignes las credenciales de producción a Preview solo para que funcione.

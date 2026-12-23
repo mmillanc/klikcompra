@@ -121,7 +121,7 @@ export function matchesProduct(product, query) {
     product.title,
     product.description,
     product.format,
-    findCategory(product.category)?.name,
+    product.categoryName || findCategory(product.category)?.name,
     ...(product.topics || []),
   ]);
 }

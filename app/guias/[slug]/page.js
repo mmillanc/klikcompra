@@ -2,16 +2,15 @@ import { notFound } from "next/navigation";
 import CatalogLayout from "../../../components/CatalogLayout";
 import JsonLd from "../../../components/JsonLd";
 import ProductCard from "../../../components/ProductCard";
-import { categories, isPublishedProduct, products } from "../../../data/catalog";
-import { findGuide, guideDates, guides } from "../../../data/guides";
+import { isPublishedProduct } from "../../../data/catalog";
+import { findGuide, guideDates } from "../../../data/guides";
 import { defaultSocialImage, socialMetadata } from "../../../data/seo";
 import { siteUrl } from "../../../data/site";
+import { getPublicCatalog } from "../../../lib/public-catalog";
+
+export const dynamic = "force-dynamic";
 
 const dateFormatter = new Intl.DateTimeFormat("es-CL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-
-export function generateStaticParams() {
-  return guides.map(({ slug }) => ({ slug }));
-}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -29,6 +28,7 @@ export default async function Guia({ params }) {
   const { slug } = await params;
   const guide = findGuide(slug);
   if (!guide) notFound();
+  const { categories, products } = await getPublicCatalog();
   const relatedCategories = categories.filter((category) => guide.categorySlugs.includes(category.slug));
   const relatedProducts = products.filter((product) => isPublishedProduct(product) && product.guideSlugs?.includes(guide.slug)).slice(0, 3);
   const { publishedAt, updatedAt } = guideDates(guide);
