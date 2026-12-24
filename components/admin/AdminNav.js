@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, Layers, LayoutDashboard } from "lucide-react";
+import { BookOpen, Boxes, Layers, LayoutDashboard } from "lucide-react";
 
 const items = [
   { href: "/admin", label: "Resumen", Icon: LayoutDashboard },
   { href: "/admin/productos", label: "Productos", Icon: Boxes },
   { href: "/admin/categorias", label: "Categorías", Icon: Layers },
+  { href: "/admin/guias", label: "Guías", Icon: BookOpen },
 ];
 
 export default function AdminNav() {

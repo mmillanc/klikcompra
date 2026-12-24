@@ -161,6 +161,9 @@
 .admin-publication-actions form { display: grid; gap: 10px; }
 .admin-publication-actions .admin-error p { color: inherit; }
 .admin-publication-actions .admin-error ul { margin: 8px 0 0; padding-left: 20px; }
+.admin-inline-setting { margin-top: 22px; }
+.admin-relation-list { display: grid; gap: 12px; margin-top: 22px; padding: 0; border: 0; }
+.admin-relation-list legend { margin-bottom: 12px; font-size: 13px; font-weight: 700; }
 
 @media (max-width: 700px) {
   .admin-shell { display: block; }

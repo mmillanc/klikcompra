@@ -2,35 +2,35 @@ import { notFound } from "next/navigation";
 import CatalogLayout from "../../../components/CatalogLayout";
 import ProductCard from "../../../components/ProductCard";
 import GuideCard from "../../../components/GuideCard";
+import CategoryIntro from "../../../components/CategoryIntro";
 import { isPublishedProduct } from "../../../data/catalog";
-import { guidesForCategory } from "../../../data/guides";
-import { getPublicCatalog } from "../../../lib/public-catalog";
+import { getPublicCatalog, getPublicCategory } from "../../../lib/public-catalog";
+import { getPublicGuides } from "../../../lib/public-guides";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const { categories, products } = await getPublicCatalog();
-  const category = categories.find((item) => item.slug === slug);
+  const [{ products }, guides, category] = await Promise.all([getPublicCatalog(), getPublicGuides(), getPublicCategory(slug)]);
   if (!category) return {};
   return {
-    title: `${category.name} | KlikCompra`,
-    description: category.description,
+    title: category.metaTitle || `${category.name} | KlikCompra`,
+    description: category.metaDescription || category.description,
     alternates: { canonical: `/categorias/${category.slug}` },
-    ...(!products.some((product) => product.category === slug && isPublishedProduct(product)) && { robots: { index: false, follow: true } }),
+    ...(!products.some((product) => product.category === slug && isPublishedProduct(product)) && !guides.some((guide) => guide.status === "published" && guide.categorySlugs.includes(slug)) && { robots: { index: false, follow: true } }),
   };
 }
 
 export default async function Categoria({ params }) {
   const { slug } = await params;
-  const { categories, products } = await getPublicCatalog();
-  const category = categories.find((item) => item.slug === slug);
+  const [{ products }, guides, category] = await Promise.all([getPublicCatalog(), getPublicGuides(), getPublicCategory(slug)]);
   if (!category) notFound();
   const categoryProducts = products.filter((product) => product.category === slug);
-  const relatedGuides = guidesForCategory(slug);
+  const relatedGuides = guides.filter((guide) => guide.categorySlugs.includes(slug));
 
   return (
     <CatalogLayout breadcrumbs={[{ label: "Categorías", href: "/categorias" }, { label: category.name }]} canonicalPath={`/categorias/${category.slug}`} eyebrow="EXPLORA POR CATEGORÍA" title={category.name} description={category.description}>
+      <CategoryIntro category={category} />
       <div className="section-heading">
         <div><span className="section-kicker">UNA SELECCIÓN PARA TI</span><h2>Ideas para descubrir.</h2><p>Explora los recursos de esta categoría.</p></div>
       </div>

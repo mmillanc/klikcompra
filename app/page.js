@@ -1,6 +1,7 @@
 import Storefront from "../components/Storefront";
 import { socialMetadata } from "../data/seo";
 import { getPublicCatalog } from "../lib/public-catalog";
+import { getPublicGuides } from "../lib/public-guides";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,6 @@ export const metadata = {
 };
 
 export default async function Home() {
-  const { categories, products } = await getPublicCatalog();
-  return <Storefront categories={categories} products={products} />;
+  const [{ categories, products }, guides] = await Promise.all([getPublicCatalog(), getPublicGuides()]);
+  return <Storefront categories={categories} products={products} guides={guides} />;
 }

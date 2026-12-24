@@ -181,6 +181,9 @@ h1, h2, h3 { font-family: var(--font-manrope), sans-serif; }
 .guides-home { padding-bottom: 0; }
 .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
 .guide-card { padding: 28px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; }
+.guide-card-image, .guide-cover, .category-cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 5px; margin-bottom: 22px; background: #e6eeea; }
+.guide-card-image img, .guide-cover img, .category-cover img { object-fit: cover; }
+.category-intro { max-width: 760px; margin-bottom: 42px; }
 .guide-card h3 { margin: 12px 0; font-size: 20px; line-height: 1.35; letter-spacing: -.035em; }
 .guide-card h3 a:hover { color: var(--color-accent-text); }
 .guide-card p { margin-bottom: 20px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.7; }

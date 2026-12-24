@@ -28,9 +28,7 @@ export async function createCategory(_previousState, formData) {
 
   const { error } = await supabase.from("categories").insert(result.data);
   if (error) return { ...saveError(error), values };
-  revalidatePath("/admin");
-  revalidatePath("/admin/categorias");
-  revalidatePath("/admin/productos/nuevo");
+  revalidatePath("/", "layout");
   redirect("/admin/categorias?creada=1");
 }
 

@@ -77,6 +77,6 @@ export function guideDates(guide) {
 }
 
 export function matchesGuide(guide, query) {
-  const text = normalizeSearch([guide.title, guide.description, ...guide.sections.map((section) => section.title)].join(" "));
+  const text = normalizeSearch([guide.title, guide.description, ...(guide.sections || []).map((section) => section.title)].join(" "));
   return normalizeSearch(query).split(/\s+/).filter(Boolean).every((term) => text.includes(term));
 }

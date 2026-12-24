@@ -14,9 +14,8 @@ import CategoryCard from "./CategoryCard";
 import ProductCatalog from "./ProductCatalog";
 import GuideCard from "./GuideCard";
 import { featuredProducts, isPublishedProduct } from "../data/catalog";
-import { guides } from "../data/guides";
 
-export default function Storefront({ categories, products }) {
+export default function Storefront({ categories, products, guides }) {
   const featured = featuredProducts(products);
   const hasExamples = featured.some((product) => !isPublishedProduct(product));
 

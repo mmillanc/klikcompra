@@ -50,7 +50,7 @@ export default function ImageUploader({ folder, onUploaded, onBusy, disabled = f
 
   return (
     <div className="admin-upload">
-      <label>{folder === "products" ? "Descripción de la portada" : "Descripción de la imagen editorial"}
+      <label>{folder === "content" ? "Descripción de la imagen editorial" : "Descripción de la portada"}
         <input type="text" value={alt} onChange={(event) => setAlt(event.target.value)} maxLength={200} placeholder="Describe lo que muestra la imagen" disabled={disabled} />
       </label>
       <button type="button" className="admin-button-secondary" onClick={() => input.current?.click()} disabled={disabled}><Upload size={16} aria-hidden="true" /> {label}</button>

@@ -4,9 +4,9 @@ import ProductCard from "../../../components/ProductCard";
 import ProductPageContent from "../../../components/ProductPageContent";
 import GuideCard from "../../../components/GuideCard";
 import { isPublishedProduct, relatedProductsFor } from "../../../data/catalog";
-import { guides } from "../../../data/guides";
 import { socialMetadata } from "../../../data/seo";
 import { getPublicCatalog, getPublicProduct } from "../../../lib/public-catalog";
+import { getPublicGuides } from "../../../lib/public-guides";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +39,7 @@ export default async function Producto({ params }) {
   const category = categories.find((item) => item.slug === product.category);
   if (!category) notFound();
   const related = relatedProductsFor(product, products);
-  const relatedGuides = guides.filter((guide) => product.guideSlugs?.includes(guide.slug));
+  const relatedGuides = (await getPublicGuides()).filter((guide) => guide.productSlugs?.includes(product.slug));
 
   return (
     <CatalogLayout
