@@ -8,6 +8,8 @@ export default function ProductPageContent({ product, category, preview = false 
   const isPublished = isPublishedProduct(displayProduct);
   const affiliateUrl = affiliateUrlFor(displayProduct);
   const details = productDetailsFor(displayProduct);
+  const analysis = product.editorialAnalysis;
+  const hasAnalysis = isPublished && analysis && (analysis.benefits.length || analysis.limitations.length || analysis.requirements || analysis.assessment);
 
   return (
     <>
@@ -52,6 +54,16 @@ export default function ProductPageContent({ product, category, preview = false 
             <h2>¿Para quién es?</h2>
             {isPublished ? <p>{details.audience || "Consulta en la página oficial a quién está dirigido este producto."}</p> : <p>Esta sección describirá a quién está dirigido el producto cuando se incorporen datos reales.</p>}
           </section>
+          {hasAnalysis && <section className="product-info-section">
+            <span className="section-kicker">ANÁLISIS EDITORIAL</span>
+            <h2>Lo que conviene considerar.</h2>
+            {(analysis.benefits.length > 0 || analysis.limitations.length > 0) && <div className="editorial-analysis-columns">
+              {analysis.benefits.length > 0 && <div><h3>Ventajas</h3><ul>{analysis.benefits.map((item, index) => <li key={index}>{item}</li>)}</ul></div>}
+              {analysis.limitations.length > 0 && <div className="editorial-limitations"><h3>Limitaciones</h3><ul>{analysis.limitations.map((item, index) => <li key={index}>{item}</li>)}</ul></div>}
+            </div>}
+            {analysis.requirements && <div className="editorial-analysis-text"><h3>Requisitos</h3><p>{analysis.requirements}</p></div>}
+            {analysis.assessment && <div className="editorial-analysis-text"><h3>Valoración editorial</h3><p>{analysis.assessment}</p></div>}
+          </section>}
         </div>
         <aside className="product-commercial" aria-labelledby="product-commercial-title">
           <span className="section-kicker">INFORMACIÓN COMERCIAL</span>

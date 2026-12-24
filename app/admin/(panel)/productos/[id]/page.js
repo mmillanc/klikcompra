@@ -9,7 +9,7 @@ import { parseRichContent } from "../../../../../lib/rich-content";
 import { publicationIssues } from "../../../../../lib/validations/publication";
 import { updateProduct } from "../../catalog-actions";
 
-const fields = "id, title, slug, category_id, description, format, overview, audience, producer, sales_platform, affiliate_url, price_label, price_verified_on, access_details, payment_details, conditions, meta_title, meta_description, featured, status, image, image_alt, content";
+const fields = "id, title, slug, category_id, description, format, overview, audience, producer, sales_platform, affiliate_url, price_label, price_verified_on, access_details, payment_details, conditions, meta_title, meta_description, featured, status, image, image_alt, content, updated_at";
 
 export default async function EditProduct({ params, searchParams }) {
   const { supabase } = await requireAdmin();
@@ -37,6 +37,7 @@ export default async function EditProduct({ params, searchParams }) {
       {query.error === "estado" && <p className="admin-error" role="alert">No se pudo cambiar el estado. La ficha puede haber cambiado; recarga e inténtalo de nuevo.</p>}
       {issues.length > 0 && <div className="admin-error" role="alert"><p>Completa y guarda la ficha antes de publicarla.</p><ul>{issues.map((issue) => <li key={issue}>{issue}</li>)}</ul></div>}
       <ProductStatusActions product={{ id: product.id, status: product.status, slug: product.slug }} />
+      <p className="admin-notice">Añade ventajas, limitaciones y contexto desde <Link href={`/admin/analisis/${id}`}>Análisis editorial</Link>.</p>
       {product.status === "draft" && (!supportedContent || !supportedImage
         ? <p className="admin-error" role="alert">Esta ficha contiene datos de imagen o contenido que el editor todavía no admite. No se modificó el borrador.</p>
         : <ProductForm action={updateProduct.bind(null, id)} categories={categoryResult.data} product={product} saved={query.guardado === "1"} />)}

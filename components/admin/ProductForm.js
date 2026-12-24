@@ -79,6 +79,7 @@ export default function ProductForm({ action, categories, product = {}, saved = 
     <form action={formAction} className="admin-editor">
       {saved && !state.message && <p className="admin-notice" role="status">Borrador guardado correctamente.</p>}
       {state.message && <p className="admin-error" role="alert">{state.message}</p>}
+      {product.id && <input type="hidden" name="revision" value={product.updated_at || ""} />}
       {sections.map((section, index) => (
         <section className="admin-editor-section" key={section.title}>
           <div className="admin-section-intro"><h2>{section.title}</h2><p>{section.description}</p></div>

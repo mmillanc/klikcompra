@@ -5,6 +5,7 @@ import CatalogLayout from "../../../../../../components/CatalogLayout";
 import ProductPageContent from "../../../../../../components/ProductPageContent";
 import { requireAdmin } from "../../../../../../lib/admin-auth";
 import { isCatalogImageUrl } from "../../../../../../lib/catalog-images";
+import { analysisFromProduct } from "../../../../../../lib/editorial-analysis";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -14,7 +15,7 @@ export default async function ProductPreview({ params }) {
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) notFound();
   const { data, error } = await supabase.from("products")
-    .select("title, slug, description, format, overview, image, image_alt, content, highlights, audience, access_details, producer, price_label, price_verified_on, payment_details, conditions, affiliate_url, category:categories(name, slug)")
+    .select("title, slug, description, format, overview, image, image_alt, content, highlights, benefits, evaluation, audience, access_details, producer, price_label, price_verified_on, payment_details, conditions, affiliate_url, category:categories(name, slug)")
     .eq("id", id).eq("status", "draft").maybeSingle();
   if (error) throw new Error("No fue posible cargar la vista previa.");
   if (!data || !data.category) notFound();
@@ -23,6 +24,7 @@ export default async function ProductPreview({ params }) {
     title: data.title, slug: data.slug, description: data.description, format: data.format,
     overview: data.overview, image: isCatalogImageUrl(data.image) ? data.image : null,
     imageAlt: data.image_alt, content: data.content, highlights: data.highlights,
+    editorialAnalysis: analysisFromProduct(data),
     audience: data.audience, accessDetails: data.access_details, producer: data.producer,
     priceLabel: data.price_label, priceVerifiedOn: data.price_verified_on,
     paymentDetails: data.payment_details, conditions: data.conditions, affiliateUrl: data.affiliate_url,

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "test": "node --experimental-default-type=module --test tests/catalog.test.mjs tests/admin-validation.test.mjs tests/rich-content.test.mjs tests/publication.test.mjs tests/editorial.test.mjs",
+    "test": "node --experimental-default-type=module --test tests/catalog.test.mjs tests/admin-validation.test.mjs tests/rich-content.test.mjs tests/publication.test.mjs tests/editorial.test.mjs tests/analysis.test.mjs",
     "start": "next start",
     "supabase:start": "supabase start",
     "supabase:status": "supabase status"

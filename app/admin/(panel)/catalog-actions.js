@@ -50,11 +50,13 @@ export async function updateProduct(id, _previousState, formData) {
   if (!z.string().uuid().safeParse(id).success) return { message: "Producto no válido." };
   const result = parseProductDraft(formData);
   if (!result.success) return { ...validationError(result), values: productFormValues(formData) };
+  const revision = formData.get("revision");
+  if (typeof revision !== "string" || !revision || revision.length > 100) return { message: "Recarga la página antes de guardar.", values: productFormValues(formData) };
 
   const { data, error } = await supabase.from("products")
-    .update(result.data).eq("id", id).eq("status", "draft").select("id").maybeSingle();
+    .update(result.data).eq("id", id).eq("status", "draft").eq("updated_at", revision).select("id").maybeSingle();
   if (error) return { ...saveError(error), values: productFormValues(formData) };
-  if (!data) return { message: "El producto ya no existe o dejó de ser un borrador. Recarga la página.", values: productFormValues(formData) };
+  if (!data) return { message: "El producto cambió o dejó de ser un borrador. Copia tus cambios antes de recargar la página.", values: productFormValues(formData) };
   revalidatePath("/admin/productos");
   revalidatePath(`/admin/productos/${id}`);
   redirect(`/admin/productos/${id}?guardado=1`);
