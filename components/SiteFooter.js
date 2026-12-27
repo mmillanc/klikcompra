@@ -12,6 +12,7 @@ export default function SiteFooter() {
           <a href="/#productos">Productos</a>
           <a href="/buscar">Buscar</a>
           <a href="/guias">Guías</a>
+          <a href="/comparativas">Comparativas</a>
           <a href="/#nosotros">Sobre KlikCompra</a>
         </div>
         <div className="footer-column">

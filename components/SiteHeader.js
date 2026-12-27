@@ -42,6 +42,7 @@ export default function SiteHeader() {
             <a href="/categorias" onClick={() => setMenuOpen(false)}>Categorías</a>
             <a href="/#productos" onClick={() => setMenuOpen(false)}>Productos</a>
             <a href="/guias" onClick={() => setMenuOpen(false)}>Guías</a>
+            <a href="/comparativas" onClick={() => setMenuOpen(false)}>Comparativas</a>
             <a href="/como-funciona" onClick={() => setMenuOpen(false)}>Cómo funciona</a>
             <a href="/preguntas-frecuentes" onClick={() => setMenuOpen(false)}>Ayuda</a>
           </nav>
