@@ -14,8 +14,9 @@ import CategoryCard from "./CategoryCard";
 import ProductCatalog from "./ProductCatalog";
 import GuideCard from "./GuideCard";
 import { featuredProducts, isPublishedProduct } from "../data/catalog";
+import { defaultSiteSettings } from "../data/site-settings";
 
-export default function Storefront({ categories, products, guides }) {
+export default function Storefront({ categories, products, guides, settings = defaultSiteSettings }) {
   const featured = featuredProducts(products);
   const hasExamples = featured.some((product) => !isPublishedProduct(product));
 
@@ -26,8 +27,8 @@ export default function Storefront({ categories, products, guides }) {
       <main>
         <section className="hero container">
           <div className="hero-copy">
-            <h1>Aprende algo nuevo. <em>Encuentra nuevas oportunidades.</em></h1>
-            <p>Descubre cursos, herramientas y recursos digitales para aprender, desarrollar tus habilidades y llevar tus ideas más lejos.</p>
+            <h1>{settings.hero_title} <em>{settings.hero_emphasis}</em></h1>
+            <p>{settings.hero_description}</p>
             <div className="hero-actions">
               <a className="button button-coral" href="#productos">Explorar catálogo <ArrowUpRight size={19} /></a>
               <a className="hero-link" href="#categorias">Descubrir categorías <ArrowDown size={16} /></a>
@@ -51,7 +52,7 @@ export default function Storefront({ categories, products, guides }) {
 
         <section className="categories-section container section" id="categorias">
           <div className="section-heading">
-            <div><span className="section-kicker">ENCUENTRA TU LUGAR</span><h2>¿Qué te mueve hoy<span className="accent">?</span></h2><p>Hay una nueva idea esperándote en cada categoría.</p></div>
+            <div><span className="section-kicker">ENCUENTRA TU LUGAR</span><h2>{settings.categories_title.endsWith("?") ? <>{settings.categories_title.slice(0, -1)}<span className="accent">?</span></> : settings.categories_title}</h2><p>{settings.categories_description}</p></div>
             <a href="/categorias" className="text-link">Ver todas <ArrowUpRight size={16} /></a>
           </div>
           <div className="category-grid">
@@ -62,7 +63,7 @@ export default function Storefront({ categories, products, guides }) {
         <section className="products-section section" id="productos">
           <div className="container">
             <div className="section-heading product-heading">
-              <div><span className="section-kicker">PRODUCTOS DESTACADOS</span><h2>Ideas que inspiran <span className="accent">acción.</span></h2><p>Explora una selección de recursos para aprender, crear y crecer.</p></div>
+              <div><span className="section-kicker">PRODUCTOS DESTACADOS</span><h2>{settings.products_title} <span className="accent">{settings.products_emphasis}</span></h2><p>{settings.products_description}</p></div>
               {hasExamples && <span className="sample-note">Incluye contenido de ejemplo</span>}
             </div>
             <ProductCatalog categories={categories} products={featured} />
@@ -71,13 +72,13 @@ export default function Storefront({ categories, products, guides }) {
           </div>
         </section>
 
-        <section className="container section guides-home">
+        {settings.show_guides && <section className="container section guides-home">
           <div className="section-heading">
-            <div><span className="section-kicker">INFORMACIÓN PARA DECIDIR</span><h2>Aprende antes de elegir.</h2><p>Preguntas y consejos para explorar recursos digitales con más claridad.</p></div>
+            <div><span className="section-kicker">INFORMACIÓN PARA DECIDIR</span><h2>{settings.guides_title}</h2><p>{settings.guides_description}</p></div>
             <a href="/guias" className="text-link">Ver guías <ArrowUpRight size={16} /></a>
           </div>
           <div className="guide-grid">{guides.slice(0, 2).map((guide) => <GuideCard key={guide.slug} guide={guide} />)}</div>
-        </section>
+        </section>}
 
         <section className="trust-section container" aria-labelledby="trust-title">
           <div className="trust-intro">
@@ -96,7 +97,7 @@ export default function Storefront({ categories, products, guides }) {
 
         <section className="feature-section container section" id="nosotros">
           <div className="feature-art"><span>UNA IDEA<br />LO CAMBIA<br /><em>todo.</em></span></div>
-          <div className="feature-copy"><span className="section-kicker">HOLA, SOMOS KLIKCOMPRA</span><h2>Las buenas ideas merecen ser <em>descubiertas.</em></h2><p>KlikCompra te ayuda a descubrir herramientas y conocimientos para avanzar. Reunimos información para que puedas evaluar alternativas antes de visitar la plataforma de venta.</p>
+          <div className="feature-copy"><span className="section-kicker">HOLA, SOMOS KLIKCOMPRA</span><h2>Las buenas ideas merecen ser <em>descubiertas.</em></h2><p>{settings.about_description}</p>
             <div className="feature-points"><span><Check size={16} /> Recursos para aprender y desarrollar habilidades</span><span><Check size={16} /> Información clara para evaluar alternativas</span><span><Check size={16} /> Distintas opciones para explorar a tu ritmo</span></div>
             <p className="feature-editorial"><a href="/criterios-editoriales">Conoce nuestros criterios editoriales <ArrowRight size={15} /></a></p>
             <a className="button button-dark" href="#productos">Comenzar a explorar <ArrowRight size={18} /></a>

@@ -1,0 +1,18 @@
+export const defaultSiteSettings = {
+  hero_title: "Aprende algo nuevo.",
+  hero_emphasis: "Encuentra nuevas oportunidades.",
+  hero_description: "Descubre cursos, herramientas y recursos digitales para aprender, desarrollar tus habilidades y llevar tus ideas más lejos.",
+  categories_title: "¿Qué te mueve hoy?",
+  categories_description: "Hay una nueva idea esperándote en cada categoría.",
+  products_title: "Ideas que inspiran",
+  products_emphasis: "acción.",
+  products_description: "Explora una selección de recursos para aprender, crear y crecer.",
+  guides_title: "Aprende antes de elegir.",
+  guides_description: "Preguntas y consejos para explorar recursos digitales con más claridad.",
+  show_guides: true,
+  about_description: "KlikCompra te ayuda a descubrir herramientas y conocimientos para avanzar. Reunimos información para que puedas evaluar alternativas antes de visitar la plataforma de venta.",
+  home_meta_title: "KlikCompra | Herramientas y conocimientos para avanzar",
+  home_meta_description: "Descubre cursos, herramientas y recursos digitales para aprender, desarrollar tus habilidades y avanzar.",
+  contact_responsible: "",
+  contact_email: "",
+};

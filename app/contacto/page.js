@@ -1,5 +1,7 @@
 import InfoPage from "../../components/InfoPage";
-import { siteContact } from "../../data/site";
+import { getPublicSiteSettings } from "../../lib/public-site-settings";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Contacto | KlikCompra",
@@ -7,9 +9,10 @@ export const metadata = {
   alternates: { canonical: "/contacto" },
 };
 
-export default function Contacto() {
-  const responsible = typeof siteContact.responsible === "string" ? siteContact.responsible.trim() : "";
-  const rawEmail = typeof siteContact.email === "string" ? siteContact.email.trim() : "";
+export default async function Contacto() {
+  const settings = await getPublicSiteSettings();
+  const responsible = settings.contact_responsible;
+  const rawEmail = settings.contact_email;
   const email = /^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(rawEmail) ? rawEmail : "";
   const notice = !email && !responsible
     ? "El canal de contacto y la identificación del responsable aún no están disponibles."

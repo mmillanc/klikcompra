@@ -37,7 +37,7 @@ Las imágenes sociales y el símbolo de marca están en `public/brand`. Las fich
 
 ## Contacto y publicación
 
-En `data/site.js`, completa `siteContact.responsible` y `siteContact.email` con datos reales y públicos cuando estén disponibles. Hasta entonces, la página de contacto muestra que esos datos están pendientes; no se crea un buzón de correo automáticamente.
+En `/admin/configuracion`, completa el responsable y el correo de contacto con datos reales y públicos cuando estén disponibles; guarda y publica la configuración para mostrarlos. Hasta entonces, la página de contacto muestra que esos datos están pendientes; no se crea un buzón de correo automáticamente.
 
 Las páginas de privacidad y términos son borradores, no asesoría legal. Antes de publicar, complétalas y revísalas para la operación real y la normativa aplicable. También es necesario incorporar la identidad del responsable y un canal de contacto real en la página de contacto.
 
@@ -55,6 +55,8 @@ Un producto publicado puede retirarse a borrador o archivarse. Para editarlo, pr
 
 En `/admin/analisis` se gestionan las ventajas, limitaciones, público recomendado, requisitos y valoración editorial de cada producto. Son datos opcionales y públicos cuando la ficha se publica; no deben incluir notas privadas ni información no verificada. El público recomendado es compartido con el formulario del producto. El análisis se edita solo mientras el producto está en borrador y se ve en su vista previa privada. Las notas internas siguen separadas en `product_editorial_reviews`. Si otra pestaña modifica la ficha, hay que recargarla antes de guardar para evitar sobrescribir cambios.
 
+En `/admin/configuracion` se editan textos principales y secciones de la portada, su título y descripción SEO, y el responsable y correo públicos. Se puede ocultar la sección de guías de la portada sin retirar las guías ni ocultar su página; los productos destacados se seleccionan en sus fichas. Guarda primero el borrador privado y revísalo en la vista previa de portada; publicar utiliza solo la última versión guardada y actualiza también la página de contacto y los metadatos. La vista previa no representa los metadatos ni la página de contacto. No existe historial de versiones ni botón de restauración: para cambiar la configuración publicada hay que guardar y publicar otra versión. El logotipo, navegación, textos legales y URL canónica no se editan aquí.
+
 En `/admin/guias` se crean borradores con editor visual, portada opcional, SEO y relaciones con categorías y productos. La vista previa es privada y muestra la última versión guardada. Para publicar una guía se requiere título, identificador, descripción, contenido y al menos una categoría activa. Al igual que los productos, las guías publicadas deben retirarse a borrador para editarlas; también se pueden archivar y recuperar. Las comparativas siguen pendientes.
 
 El listado administrativo muestra las 200 guías actualizadas más recientemente. Los selectores de relaciones están sujetos al límite de filas de la API; si una relación existente no se carga en el selector, se conserva al guardar. La búsqueda y paginación de esos selectores quedan pendientes.
@@ -63,7 +65,7 @@ En `/admin/categorias` se pueden editar descripción, imagen, introducción y SE
 
 Para configurarlo en un proyecto Supabase:
 
-1. En un proyecto Supabase nuevo, aplica una sola vez y en orden las migraciones de `supabase/migrations/`: `20261209000000_admin_foundation.sql`, `20261210000000_editorial_content.sql` y `20261211000000_existing_guide_migration.sql`. Revisa previamente cualquier recurso existente.
+1. En un proyecto Supabase nuevo, aplica una sola vez y en orden las migraciones de `supabase/migrations/`: `20261209000000_admin_foundation.sql`, `20261210000000_editorial_content.sql`, `20261211000000_existing_guide_migration.sql` y `20261227000000_site_settings.sql`. Revisa previamente cualquier recurso existente.
 2. En Supabase Auth, crea manualmente la cuenta administradora, confirma el correo si corresponde y deshabilita los registros públicos. Copia el UUID de esa cuenta desde el panel de Supabase.
 3. En el editor SQL de Supabase, sustituye el UUID de este ejemplo por el de la cuenta creada y ejecuta el comando con permisos administrativos:
 
@@ -80,7 +82,9 @@ Las políticas RLS permiten leer el contenido publicado y reservan los borradore
 
 El 24 de diciembre de 2026, las dos migraciones editoriales se aplicaron juntas mediante el editor SQL al proyecto Supabase de producción. Se verificaron las columnas, las tablas, RLS, las políticas y los permisos nuevos. En ese momento no se importó la guía ni se desplegó el código; posteriormente se desplegó el administrador y se preparó la guía como borrador. El esquema inicial se había creado previamente sin historial de migraciones, y la ejecución manual tampoco actualizó ese historial: no vuelvas a ejecutar la migración inicial ni uses un `db push` a ciegas. Revisa el esquema y reconcilia el historial antes de utilizar el CLI para migraciones remotas.
 
-**Antes de desplegar este código en otro entorno**, revisa y aplica las migraciones que falten a la base correspondiente: las páginas públicas consultan las nuevas estructuras y fallarán si no existen.
+La migración de configuración `20261227000000_site_settings.sql` se probó localmente y **todavía no se ha aplicado en producción**. Crea una tabla con versiones de borrador y publicación, protección RLS y una función de publicación; no crea contenido. Hasta que se aplique, la portada y el contacto mantienen los valores predeterminados y el editor de configuración indica que falta la migración.
+
+**Antes de desplegar este código en otro entorno**, revisa y aplica las migraciones que falten a la base correspondiente. Las páginas editoriales públicas dependen de sus estructuras; la configuración conserva valores predeterminados si su tabla aún no existe.
 
 La migración prepara un bucket público `catalog-images` para imágenes JPEG, PNG y WebP de hasta 5 MB, con escritura restringida al administrador. El 24 de diciembre de 2026 se revisaron la configuración y las cuatro políticas del bucket de producción, sin realizar cargas de prueba allí. La subida va directamente del navegador a Supabase: el formulario comprueba la firma del archivo y el bucket limita el tamaño y el tipo MIME declarado, pero no realiza un análisis independiente de su contenido. Una imagen subida puede ser accesible públicamente incluso si el producto es borrador: no guardes allí documentos privados. La subida ocurre inmediatamente y quitar una imagen de la ficha no elimina el archivo; la limpieza de archivos sin uso queda pendiente.
 
@@ -108,7 +112,7 @@ Vercel Preview no puede conectarse a la base local de tu computador. Para probar
 ### Preparación de Vercel Preview
 
 1. Comprueba la disponibilidad y el costo de un proyecto de Supabase adicional antes de crearlo. No reutilices un proyecto ajeno ni la base de producción.
-2. En el proyecto de prueba vacío aplica las tres migraciones en orden, deshabilita el registro público y crea una cuenta administradora exclusivamente de prueba. Revisa las políticas de `catalog-images`; las imágenes de ese bucket son públicas.
+2. En el proyecto de prueba vacío aplica las cuatro migraciones en orden, deshabilita el registro público y crea una cuenta administradora exclusivamente de prueba. Revisa las políticas de `catalog-images`; las imágenes de ese bucket son públicas.
 3. Configura `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` de ese proyecto **solo para Preview** en Vercel. Mantén los valores de Production apuntando a su propio proyecto y nunca publiques claves secretas.
 4. Despliega una rama de prueba y comprueba, antes de escribir, que la URL y la clave configuradas corresponden a la base de prueba. Utiliza únicamente contenido temporal y verifica los permisos y el retiro de publicaciones.
 5. Protege los despliegues de Preview frente al acceso y la indexación no deseados. El sitio utiliza la URL canónica de producción, por lo que un despliegue de prueba público no debe tratarse como un sitio independiente listo para indexar.

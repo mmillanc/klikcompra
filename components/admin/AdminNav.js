@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Boxes, ClipboardList, Layers, LayoutDashboard } from "lucide-react";
+import { BookOpen, Boxes, ClipboardList, Layers, LayoutDashboard, Settings } from "lucide-react";
 
 const items = [
   { href: "/admin", label: "Resumen", Icon: LayoutDashboard },
@@ -10,6 +10,7 @@ const items = [
   { href: "/admin/analisis", label: "Análisis", Icon: ClipboardList },
   { href: "/admin/categorias", label: "Categorías", Icon: Layers },
   { href: "/admin/guias", label: "Guías", Icon: BookOpen },
+  { href: "/admin/configuracion", label: "Configuración", Icon: Settings },
 ];
 
 export default function AdminNav() {
