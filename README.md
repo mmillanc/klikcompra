@@ -88,7 +88,7 @@ El 24 de diciembre de 2026, las dos migraciones editoriales se aplicaron juntas 
 
 El 27 de diciembre de 2026, la migración `20261227000000_site_settings.sql` se aplicó en una transacción mediante el editor SQL en producción. Se verificaron RLS y permisos, y que la tabla se creó sin registros y la guía existente siguió como borrador. Esta ejecución manual tampoco modifica el historial remoto de migraciones. Una consulta de solo lectura confirmó después que `supabase_migrations.schema_migrations` no existe en producción; no se intentó crear ni reparar ese historial.
 
-La migración `20261228000000_comparisons.sql` se ha aplicado solo en Supabase local. Añade las tablas de comparativas, sus relaciones, políticas y la función de guardado transaccional; no modifica los productos ni las guías existentes. Su aplicación en producción requiere revisión y autorización explícita.
+El 27 de diciembre de 2026, la migración `20261228000000_comparisons.sql` se aplicó en una transacción mediante el editor SQL en producción, tras autorización. Se verificaron las tres tablas vacías, RLS, seis políticas y los permisos de la función de guardado; la guía existente siguió como borrador y no se creó contenido de prueba. Los flujos de creación, vista previa y publicación se probaron únicamente en local. Esta ejecución manual tampoco crea ni actualiza el historial remoto de migraciones.
 
 **Antes de desplegar este código en otro entorno**, revisa y aplica las migraciones que falten a la base correspondiente. Las páginas editoriales públicas dependen de sus estructuras; la configuración conserva valores predeterminados si su tabla aún no existe, y la sección de comparativas permanece vacía si su tabla no existe.
 
