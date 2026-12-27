@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { affiliateUrlFor, isPublishedProduct, productDetailsFor } from "../data/catalog";
+import AffiliateLink from "./AffiliateLink";
 import RichContent from "./RichContent";
 
-export default function ProductPageContent({ product, category, preview = false }) {
+export default function ProductPageContent({ product, category, preview = false, trackingEnabled = false }) {
   const displayProduct = preview ? { ...product, status: "published" } : product;
   const isPublished = isPublishedProduct(displayProduct);
   const affiliateUrl = affiliateUrlFor(displayProduct);
@@ -75,7 +76,7 @@ export default function ProductPageContent({ product, category, preview = false 
               {details.conditions && <div className="commercial-detail"><strong>Condiciones</strong><p>{details.conditions}</p></div>}
               <p>Revisa el precio vigente, el acceso y las condiciones en la plataforma de venta antes de comprar.</p>
               {affiliateUrl ? <div className="affiliate-action">
-                {preview ? <span className="button button-dark" aria-disabled="true">Ver producto <ArrowRight size={18} /></span> : <a className="button button-dark" href={affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">Ver producto <ArrowRight size={18} /></a>}
+                {preview ? <span className="button button-dark" aria-disabled="true">Ver producto <ArrowRight size={18} /></span> : <AffiliateLink href={affiliateUrl} slug={product.slug} trackingEnabled={trackingEnabled} />}
                 <p>Este enlace es de afiliado: KlikCompra podría recibir una comisión. La compra se realiza en una plataforma externa.</p>
               </div> : <p className="commercial-unavailable">Enlace de compra no disponible.</p>}
             </>

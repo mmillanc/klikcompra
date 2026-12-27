@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Boxes, ClipboardList, Columns2, Images, Layers, LayoutDashboard, Settings } from "lucide-react";
+import { BarChart3, BookOpen, Boxes, ClipboardList, Columns2, Images, Layers, LayoutDashboard, Settings } from "lucide-react";
 
 const items = [
   { href: "/admin", label: "Resumen", Icon: LayoutDashboard },
@@ -11,6 +11,7 @@ const items = [
   { href: "/admin/categorias", label: "Categorías", Icon: Layers },
   { href: "/admin/guias", label: "Guías", Icon: BookOpen },
   { href: "/admin/comparativas", label: "Comparativas", Icon: Columns2 },
+  { href: "/admin/clics", label: "Clics de afiliados", Icon: BarChart3 },
   { href: "/admin/imagenes", label: "Imágenes", Icon: Images },
   { href: "/admin/configuracion", label: "Configuración", Icon: Settings },
 ];

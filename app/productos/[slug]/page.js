@@ -3,8 +3,9 @@ import CatalogLayout from "../../../components/CatalogLayout";
 import ProductCard from "../../../components/ProductCard";
 import ProductPageContent from "../../../components/ProductPageContent";
 import GuideCard from "../../../components/GuideCard";
-import { isPublishedProduct, relatedProductsFor } from "../../../data/catalog";
+import { affiliateUrlFor, isPublishedProduct, relatedProductsFor } from "../../../data/catalog";
 import { socialMetadata } from "../../../data/seo";
+import { affiliateClickTrackingEnabled } from "../../../lib/public-affiliate-clicks";
 import { getPublicCatalog, getPublicProduct } from "../../../lib/public-catalog";
 import { getPublicGuides } from "../../../lib/public-guides";
 
@@ -40,6 +41,7 @@ export default async function Producto({ params }) {
   if (!category) notFound();
   const related = relatedProductsFor(product, products);
   const relatedGuides = (await getPublicGuides()).filter((guide) => guide.productSlugs?.includes(product.slug));
+  const trackingEnabled = affiliateUrlFor(product) ? await affiliateClickTrackingEnabled() : false;
 
   return (
     <CatalogLayout
@@ -49,7 +51,7 @@ export default async function Producto({ params }) {
       title={product.title}
       description={product.description}
     >
-      <ProductPageContent product={product} category={category} />
+      <ProductPageContent product={product} category={category} trackingEnabled={trackingEnabled} />
       {relatedGuides.length > 0 && <section className="guide-related"><h2>Guías relacionadas</h2><div className="guide-grid">{relatedGuides.map((guide) => <GuideCard key={guide.slug} guide={guide} />)}</div></section>}
       {related.length > 0 && <section className="related-products">
         <div className="section-heading"><div><span className="section-kicker">SIGUE DESCUBRIENDO</span><h2>Otras ideas para ti.</h2></div></div>
