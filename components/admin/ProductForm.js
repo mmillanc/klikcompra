@@ -117,7 +117,7 @@ export default function ProductForm({ action, categories, product = {}, saved = 
         <RichTextEditor content={content} onChange={setContent} onBusy={setUploading} disabled={uploading || pending} />
       </section>
       <section className="admin-editor-section admin-featured-setting">
-        <div><h2>Selección de portada</h2><p>Esta preferencia se aplicará cuando el catálogo público se conecte a Supabase.</p></div>
+        <div><h2>Selección de portada</h2><p>Los productos destacados aparecen en la portada cuando están publicados.</p></div>
         <label className="admin-checkbox"><input type="checkbox" name="featured" checked={Boolean(values.featured)} onChange={change} /> Marcar como destacado</label>
       </section>
       <div className="admin-form-footer">

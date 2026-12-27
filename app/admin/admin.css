@@ -164,6 +164,17 @@
 .admin-inline-setting { margin-top: 22px; }
 .admin-relation-list { display: grid; gap: 12px; margin-top: 22px; padding: 0; border: 0; }
 .admin-relation-list legend { margin-bottom: 12px; font-size: 13px; font-weight: 700; }
+.admin-image-library-panel { margin-top: 28px; }
+.admin-image-library { display: grid; gap: 18px; margin-top: 18px; }
+.admin-image-library-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; }
+.admin-image-library-controls .admin-field { flex: 1 1 210px; max-width: 340px; }
+.admin-image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
+.admin-image-card { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 10px; border: 1px solid var(--admin-line); border-radius: 6px; background: #fff; }
+.admin-image-card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; background: #edf1ef; }
+.admin-image-card p { overflow: hidden; color: var(--admin-ink); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.admin-image-card small { color: var(--admin-muted); font-size: 11px; }
+.admin-image-card .admin-button-secondary { width: 100%; }
+.admin-image-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--admin-muted); font-size: 12px; }
 
 @media (max-width: 700px) {
   .admin-shell { display: block; }

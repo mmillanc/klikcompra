@@ -63,6 +63,8 @@ El listado administrativo muestra las 200 guías actualizadas más recientemente
 
 En `/admin/categorias` se pueden editar descripción, imagen, introducción y SEO, y activar o desactivar la categoría. Los cambios guardados en una categoría activa pueden aparecer inmediatamente: no existe un borrador independiente. La vista previa muestra la última versión guardada, sin sus recomendaciones relacionadas. Desactivar una categoría oculta sus productos publicados del sitio.
 
+En `/admin/imagenes` se pueden consultar y subir imágenes al bucket existente, con filtro por carpeta y paginación. Desde las portadas y el editor visual se puede elegir una imagen ya subida, incluso de otra carpeta. La descripción alternativa se introduce para cada uso; no se almacena como propiedad del archivo. La biblioteca no borra imágenes ni identifica cuáles están en uso. Los archivos siguen siendo públicos aunque se utilicen en borradores.
+
 Para configurarlo en un proyecto Supabase:
 
 1. En un proyecto Supabase nuevo, aplica una sola vez y en orden las migraciones de `supabase/migrations/`: `20261209000000_admin_foundation.sql`, `20261210000000_editorial_content.sql`, `20261211000000_existing_guide_migration.sql` y `20261227000000_site_settings.sql`. Revisa previamente cualquier recurso existente.
@@ -82,7 +84,7 @@ Las políticas RLS permiten leer el contenido publicado y reservan los borradore
 
 El 24 de diciembre de 2026, las dos migraciones editoriales se aplicaron juntas mediante el editor SQL al proyecto Supabase de producción. Se verificaron las columnas, las tablas, RLS, las políticas y los permisos nuevos. En ese momento no se importó la guía ni se desplegó el código; posteriormente se desplegó el administrador y se preparó la guía como borrador. El esquema inicial se había creado previamente sin historial de migraciones, y la ejecución manual tampoco actualizó ese historial: no vuelvas a ejecutar la migración inicial ni uses un `db push` a ciegas. Revisa el esquema y reconcilia el historial antes de utilizar el CLI para migraciones remotas.
 
-La migración de configuración `20261227000000_site_settings.sql` se probó localmente y **todavía no se ha aplicado en producción**. Crea una tabla con versiones de borrador y publicación, protección RLS y una función de publicación; no crea contenido. Hasta que se aplique, la portada y el contacto mantienen los valores predeterminados y el editor de configuración indica que falta la migración.
+El 27 de diciembre de 2026, la migración `20261227000000_site_settings.sql` se aplicó en una transacción mediante el editor SQL en producción. Se verificaron RLS y permisos, y que la tabla se creó sin registros y la guía existente siguió como borrador. Esta ejecución manual tampoco modifica el historial remoto de migraciones.
 
 **Antes de desplegar este código en otro entorno**, revisa y aplica las migraciones que falten a la base correspondiente. Las páginas editoriales públicas dependen de sus estructuras; la configuración conserva valores predeterminados si su tabla aún no existe.
 
