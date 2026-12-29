@@ -1,1 +1,1 @@
-export const siteUrl = "https://klikcompra.cl";
+export const siteUrl = "https://www.klikcompra.cl";

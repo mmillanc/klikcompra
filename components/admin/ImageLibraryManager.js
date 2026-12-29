@@ -9,6 +9,6 @@ export default function ImageLibraryManager() {
   const [notice, setNotice] = useState("");
   return <>
     {notice && <p className="admin-notice" role="status">{notice}</p>}
-    <ImageLibrary disabled={uploading} upload={(folder, refresh) => <ImageUploader folder={folder} requireAlt={false} allowLibrary={false} disabled={uploading} onBusy={(busy) => { setUploading(busy); if (busy) setNotice(""); }} onUploaded={() => { setNotice("Imagen subida. Añade una descripción cuando la utilices."); refresh(); }} />} />
+    <ImageLibrary disabled={uploading} showUsage upload={(folder, refresh) => <ImageUploader folder={folder} requireAlt={false} allowLibrary={false} disabled={uploading} onBusy={(busy) => { setUploading(busy); if (busy) setNotice(""); }} onUploaded={() => { setNotice("Imagen subida. Añade una descripción cuando la utilices."); refresh(); }} />} />
   </>;
 }

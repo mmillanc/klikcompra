@@ -95,18 +95,18 @@ test("solo usa fechas de guía válidas y no acepta actualizaciones anteriores a
 
 test("metadatos sociales mantienen una imagen válida y rutas canónicas", () => {
   const fallback = socialMetadata({ title: "Guía", description: "Descripción", path: "/guias/guia", image: "javascript:alert(1)", type: "article", publishedAt: "2024-01-01" });
-  assert.equal(fallback.openGraph.url, "https://klikcompra.cl/guias/guia");
+  assert.equal(fallback.openGraph.url, "https://www.klikcompra.cl/guias/guia");
   assert.equal(fallback.openGraph.images[0].url, defaultSocialImage.url);
   assert.equal(fallback.openGraph.publishedTime, "2024-01-01");
   const product = socialMetadata({ title: "Producto", description: "Descripción", path: "/productos/producto", image: "/productos/portada.jpg" });
-  assert.equal(product.openGraph.images[0].url, "https://klikcompra.cl/productos/portada.jpg");
+  assert.equal(product.openGraph.images[0].url, "https://www.klikcompra.cl/productos/portada.jpg");
 });
 
 test("breadcrumbs estructurados coinciden con la ruta visible", () => {
   const schema = breadcrumbSchema([{ label: "Guías", href: "/guias" }, { label: "Una guía" }], "/guias/una-guia");
   assert.deepEqual(schema.itemListElement.map(({ name, item }) => [name, item]), [
-    ["Inicio", "https://klikcompra.cl/"],
-    ["Guías", "https://klikcompra.cl/guias"],
-    ["Una guía", "https://klikcompra.cl/guias/una-guia"],
+    ["Inicio", "https://www.klikcompra.cl/"],
+    ["Guías", "https://www.klikcompra.cl/guias"],
+    ["Una guía", "https://www.klikcompra.cl/guias/una-guia"],
   ]);
 });

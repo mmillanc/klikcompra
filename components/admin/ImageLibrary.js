@@ -5,7 +5,7 @@ import Image from "next/image";
 import { catalogLibraryPage, imageFolders, IMAGE_PAGE_SIZE } from "../../lib/image-library";
 import { createClient } from "../../lib/supabase/client";
 
-export default function ImageLibrary({ initialFolder = "products", onSelect, disabled = false, upload }) {
+export default function ImageLibrary({ initialFolder = "products", onSelect, disabled = false, upload, showUsage = false }) {
   const [folder, setFolder] = useState(initialFolder);
   const [page, setPage] = useState(0);
   const [revision, setRevision] = useState(0);
@@ -63,6 +63,7 @@ export default function ImageLibrary({ initialFolder = "products", onSelect, dis
             <p title={image.name}>{image.name}</p>
             {image.createdAt && !Number.isNaN(Date.parse(image.createdAt)) && <small>Subida el {new Date(image.createdAt).toLocaleDateString("es-CL")}</small>}
             {onSelect && <button type="button" className="admin-button-secondary" onClick={() => onSelect(image)} disabled={disabled || loading} aria-label={`Usar imagen ${image.name}`}>Usar imagen</button>}
+            {showUsage && !disabled && <a className="admin-button-secondary" href={`/admin/imagenes/usos?path=${encodeURIComponent(image.path)}`} aria-label={`Revisar referencias de ${image.name}`}>Revisar referencias</a>}
           </div>)}</div>}
     <div className="admin-image-pagination">
       <button type="button" className="admin-button-secondary" onClick={() => { setLoading(true); setPage((value) => value - 1); }} disabled={page === 0 || loading || disabled}>Anterior</button>
