@@ -4,9 +4,11 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "../../../lib/admin-auth";
-import { editorialValues, guidePublicationIssues, parseCategoryEdit, parseGuideDraft } from "../../../lib/validations/editorial";
+import { editorialValues, guidePublicationIssues, parseCategoryEdit, parseGuideDraft, storedCategoryDraft } from "../../../lib/validations/editorial";
 import { canTransition } from "../../../lib/validations/publication";
 import { legacyGuideImport } from "../../../lib/legacy-guides";
+import { isCatalogImageUrl } from "../../../lib/catalog-images";
+import { categoryDraftSchemaMissing } from "../../../lib/category-drafts";
 import { parseRichContent } from "../../../lib/rich-content";
 
 function formError(error, values) {
@@ -20,16 +22,99 @@ function saveError(error, values) {
   return { message, values };
 }
 
-export async function updateCategory(id, _previousState, formData) {
+const revision = z.iso.datetime({ offset: true });
+
+export async function updateCategoryBeforeMigration(id, _previousState, formData) {
+  const { supabase } = await requireAdmin();
+  const values = editorialValues(formData);
+  const categoryRevision = formData.get("category_revision");
+  if (!z.string().uuid().safeParse(id).success || !revision.safeParse(categoryRevision).success) {
+    return { message: "No se pudo verificar la versión. Copia tus cambios y recarga la página.", values };
+  }
+  const result = parseCategoryEdit(formData);
+  if (!result.success) return formError(result.error, values);
+  const availability = await supabase.from("category_drafts").select("category_id").limit(1);
+  if (!categoryDraftSchemaMissing(availability.error)) {
+    return { message: availability.error ? "No se pudo comprobar el estado del editor. Inténtalo nuevamente."
+      : "El editor ahora utiliza borradores. Copia tus cambios y recarga la página.", values };
+  }
+  const { data: category, error: readError } = await supabase.from("categories")
+    .select("image,intro,updated_at").eq("id", id).maybeSingle();
+  if (readError || !category) return { message: "No se pudo consultar la categoría.", values };
+  if (category.updated_at !== categoryRevision) return { message: "La categoría cambió. Copia tus cambios antes de recargar.", values };
+  if ((category.image && !isCatalogImageUrl(category.image))
+    || (category.intro && !parseRichContent(JSON.stringify(category.intro)).success)) {
+    return { message: "La categoría contiene datos que este editor no admite. No se modificó.", values };
+  }
+  const { data, error } = await supabase.from("categories").update(result.data)
+    .eq("id", id).eq("updated_at", categoryRevision).select("id").maybeSingle();
+  if (error) return saveError(error, values);
+  if (!data) return { message: "La categoría cambió. Copia tus cambios antes de recargar.", values };
+  revalidatePath("/", "layout");
+  redirect(`/admin/categorias/${id}?guardada=1`);
+}
+
+export async function saveCategoryDraft(id, _previousState, formData) {
   const { supabase } = await requireAdmin();
   if (!z.string().uuid().safeParse(id).success) return { message: "Categoría no válida." };
   const values = editorialValues(formData);
+  const categoryRevision = formData.get("category_revision");
+  const draftRevision = formData.get("draft_revision");
+  if (!revision.safeParse(categoryRevision).success || (draftRevision !== "" && !revision.safeParse(draftRevision).success)) {
+    return { message: "No se pudo verificar la versión. Copia tus cambios y recarga la página.", values };
+  }
   const result = parseCategoryEdit(formData);
   if (!result.success) return formError(result.error, values);
-  const { data, error } = await supabase.from("categories").update(result.data).eq("id", id).select("id").maybeSingle();
-  if (error || !data) return saveError(error, values);
-  revalidatePath("/", "layout");
+  const [category, draft] = await Promise.all([
+    supabase.from("categories").select("image,intro,updated_at").eq("id", id).maybeSingle(),
+    supabase.from("category_drafts").select("content,updated_at").eq("category_id", id).maybeSingle(),
+  ]);
+  if (category.error || draft.error || !category.data) {
+    return { message: "No se pudo consultar la categoría. Comprueba que la migración esté aplicada.", values };
+  }
+  if (category.data.updated_at !== categoryRevision || (draft.data?.updated_at || "") !== draftRevision) {
+    return { message: "La categoría o el borrador cambió en otra pestaña. Copia tus cambios antes de recargar.", values };
+  }
+  if ((category.data.image && !isCatalogImageUrl(category.data.image))
+    || (category.data.intro && !parseRichContent(JSON.stringify(category.data.intro)).success)
+    || (draft.data && !storedCategoryDraft(draft.data.content))) {
+    return { message: "La categoría o el borrador contienen datos que este editor no admite. No se modificaron.", values };
+  }
+  const { error } = await supabase.rpc("save_category_draft", {
+    p_category_id: id, p_category_revision: categoryRevision, p_draft_revision: draftRevision || null, p_content: result.data,
+  });
+  if (error) return {
+    message: error.code === "P0001" || error.code === "23505"
+      ? "La categoría o el borrador cambió en otra pestaña. Copia tus cambios antes de recargar."
+      : "No se pudo guardar el borrador. Comprueba que la migración esté aplicada.",
+    values,
+  };
+  revalidatePath("/admin/categorias");
   redirect(`/admin/categorias/${id}?guardada=1`);
+}
+
+export async function publishCategoryDraft(id, formData) {
+  const { supabase } = await requireAdmin();
+  const categoryRevision = formData.get("category_revision");
+  const draftRevision = formData.get("draft_revision");
+  if (!z.string().uuid().safeParse(id).success || !revision.safeParse(categoryRevision).success || !revision.safeParse(draftRevision).success) {
+    redirect("/admin/categorias");
+  }
+  const [category, draft] = await Promise.all([
+    supabase.from("categories").select("id,updated_at").eq("id", id).maybeSingle(),
+    supabase.from("category_drafts").select("content,base_updated_at,updated_at,dirty").eq("category_id", id).maybeSingle(),
+  ]);
+  if (category.error || draft.error || !category.data || !draft.data || category.data.updated_at !== categoryRevision
+    || draft.data.updated_at !== draftRevision || draft.data.base_updated_at !== categoryRevision
+    || !draft.data.dirty || !storedCategoryDraft(draft.data.content)) {
+    redirect(`/admin/categorias/${id}?error=publicacion`);
+  }
+  const { error } = await supabase.rpc("publish_category_draft", {
+    p_category_id: id, p_category_revision: categoryRevision, p_draft_revision: draftRevision,
+  });
+  if (error) redirect(`/admin/categorias/${id}?error=${error.code === "23505" ? "identificador" : "publicacion"}`);
+  revalidatePath("/", "layout");
+  redirect(`/admin/categorias/${id}?publicada=1`);
 }
 
 export async function saveGuide(id, _previousState, formData) {

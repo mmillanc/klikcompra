@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { guidePublicationIssues, parseCategoryEdit, parseGuideDraft } from "../lib/validations/editorial.js";
+import { guidePublicationIssues, parseCategoryEdit, parseGuideDraft, storedCategoryDraft } from "../lib/validations/editorial.js";
 import { assemblePublicCatalog } from "../lib/public-catalog-mapping.js";
 import { legacyGuideImport } from "../lib/legacy-guides.js";
 import { assemblePublicGuides } from "../lib/public-guides-mapping.js";
 import { parseRichContent } from "../lib/rich-content.js";
+import { categoryDraftSchemaMissing } from "../lib/category-drafts.js";
 import { guides } from "../data/guides.js";
 
 process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.supabase.co";
@@ -54,6 +55,26 @@ test("valida la edición de categorías e incluye categorías activas sin retira
   const existingSlug = assemblePublicCatalog([], [{ name: "Negocios", slug: "negocios", description: "", topics: [], image: null }]);
   assert.equal(existingSlug.categories.find((item) => item.slug === "negocios").description, "");
   assert.equal(existingSlug.categories.find((item) => item.slug === "negocios").image, null);
+});
+
+test("solo acepta borradores de categoría completos y compatibles para publicar", () => {
+  const input = form({ name: "Aprendizaje", slug: "aprendizaje", description: "Descripción", intro: JSON.stringify(doc), active: "on" });
+  const saved = parseCategoryEdit(input).data;
+  assert.deepEqual(storedCategoryDraft(saved), saved);
+  assert.equal(storedCategoryDraft({ ...saved, active: "true" }), null);
+  assert.equal(storedCategoryDraft({ ...saved, image: "https://example.org/externa.jpg" }), null);
+  assert.equal(storedCategoryDraft({ ...saved, unknown: "dato" }), null);
+  assert.equal(storedCategoryDraft({ ...saved, intro: { type: "invalid" } }), null);
+  const { name, ...missing } = saved;
+  assert.equal(storedCategoryDraft(missing), null);
+});
+
+test("solo conserva la edición anterior cuando falta la tabla, no ante errores de permisos o conexión", () => {
+  assert.equal(categoryDraftSchemaMissing({ code: "PGRST205" }), true);
+  assert.equal(categoryDraftSchemaMissing({ code: "42P01" }), true);
+  assert.equal(categoryDraftSchemaMissing({ code: "42501" }), false);
+  assert.equal(categoryDraftSchemaMissing({ message: "sin conexión" }), false);
+  assert.equal(categoryDraftSchemaMissing(null), false);
 });
 
 test("la conversión de la guía conserva el texto y las cuatro relaciones originales", () => {

@@ -26,10 +26,10 @@ export async function createCategory(_previousState, formData) {
   const result = parseCategory(formData);
   if (!result.success) return { ...validationError(result), values };
 
-  const { error } = await supabase.from("categories").insert(result.data);
-  if (error) return { ...saveError(error), values };
-  revalidatePath("/", "layout");
-  redirect("/admin/categorias?creada=1");
+  const { data, error } = await supabase.from("categories").insert({ ...result.data, active: false }).select("id").single();
+  if (error || !data) return { ...saveError(error), values };
+  revalidatePath("/admin/categorias");
+  redirect(`/admin/categorias/${data.id}?creada=1`);
 }
 
 export async function createProduct(_previousState, formData) {

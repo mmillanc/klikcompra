@@ -10,7 +10,7 @@ export default function CategoryForm({ created = false }) {
   const errors = state.errors || {};
   return (
     <form action={action} className="admin-editor-section admin-category-form">
-      <div className="admin-section-intro"><h2>Añadir categoría</h2><p>Organiza los recursos por temas y necesidades.</p></div>
+      <div className="admin-section-intro"><h2>Añadir categoría</h2><p>Se crea inactiva; después podrás editarla y activarla.</p></div>
       {created && !state.message && <p className="admin-notice" role="status">Categoría creada. Ya puedes usarla en un borrador.</p>}
       {state.message && <p className="admin-error" role="alert">{state.message}</p>}
       <div className="admin-field-grid">

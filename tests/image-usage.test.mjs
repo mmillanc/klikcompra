@@ -4,14 +4,14 @@ import { findImageReferences, isImageLibraryPath, mentionsImagePath } from "../l
 
 const path = "content/prueba-123.webp";
 
-function clientWith(tables, failingTable = null, maxPage = 100) {
+function clientWith(tables, failingTable = null, maxPage = 100, errorCode = null) {
   return {
     from(table) {
       return {
         select() { return this; },
         order() { return this; },
         async range(start, end) {
-          if (table === failingTable) return { data: null, count: null, error: new Error("sin acceso") };
+          if (table === failingTable) return { data: null, count: null, error: Object.assign(new Error("sin acceso"), { code: errorCode }) };
           const rows = tables[table] || [];
           return { data: rows.slice(start, Math.min(end + 1, start + maxPage)), count: rows.length, error: null };
         },
@@ -37,19 +37,27 @@ test("revisa todas las páginas y devuelve referencias sin exponer el texto de l
   const client = clientWith({
     products,
     categories: [{ id: "cat", name: "Categoría", active: false, intro: { image: path } }],
+    category_drafts: [{ category_id: "cat", content: { name: "Categoría editada", intro: { image: path } } }],
     product_editorial_reviews: [{ product_id: "prod", review_notes: `Secreto privado ${path}` }],
     site_settings: [{ id: "published", content: { reference: encodeURIComponent(path) } }],
   }, null, 25);
   const result = await findImageReferences(client, path);
-  assert.equal(result.total, 4);
-  assert.deepEqual(result.matches.map((item) => item.kind), ["Producto", "Categoría", "Notas editoriales", "Configuración"]);
+  assert.equal(result.total, 5);
+  assert.deepEqual(result.matches.map((item) => item.kind), ["Producto", "Categoría", "Borrador de categoría", "Notas editoriales", "Configuración"]);
   assert.equal(result.matches[0].href, "/admin/productos/100");
   assert.equal(result.matches[1].state, "inactive");
-  assert.equal(result.matches[2].href, "/admin/analisis/prod");
+  assert.equal(result.matches[2].href, "/admin/categorias/cat");
+  assert.equal(result.matches[3].href, "/admin/analisis/prod");
   assert.equal(JSON.stringify(result).includes("Secreto privado"), false);
 });
 
 test("rechaza la revisión completa si falla alguna fuente", async () => {
   await assert.rejects(findImageReferences(clientWith({}, "guides"), path));
+  await assert.rejects(findImageReferences(clientWith({}, "category_drafts", 100, "42501"), path));
   await assert.rejects(findImageReferences(clientWith({}), "../content/prueba-123.webp"));
+});
+
+test("mantiene la revisión de imágenes antes de instalar la migración de borradores", async () => {
+  const result = await findImageReferences(clientWith({}, "category_drafts", 100, "PGRST205"), path);
+  assert.equal(result.total, 0);
 });
