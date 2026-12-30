@@ -189,6 +189,13 @@
 .admin-image-usage-list a { font-size: 14px; }
 .admin-image-usage-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .admin-image-usage-list span { display: block; margin-top: 6px; color: var(--admin-muted); font-size: 12px; }
+.admin-image-usage-preview { width: min(480px, 100%); height: auto; max-height: 320px; margin-top: 22px; border-radius: 6px; object-fit: contain; }
+.admin-image-delete { margin-top: 22px; }
+.admin-image-delete-form { display: grid; justify-items: start; gap: 18px; }
+.admin-image-delete-form .admin-checkbox { align-items: start; line-height: 1.5; }
+.admin-image-delete-form .admin-checkbox input { flex-shrink: 0; }
+.admin-button-danger { background: #933d2d; border-color: #933d2d; white-space: normal; }
+.admin-button-danger:hover { background: #742e22; }
 
 @media (max-width: 700px) {
   .admin-shell { display: block; }

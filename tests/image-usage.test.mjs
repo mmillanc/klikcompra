@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { findImageReferences, isImageLibraryPath, mentionsImagePath } from "../lib/image-usage.js";
+import { deleteUnusedImage, imageVersion } from "../lib/image-deletion.js";
 
 const path = "content/prueba-123.webp";
 
@@ -60,4 +61,66 @@ test("rechaza la revisión completa si falla alguna fuente", async () => {
 test("mantiene la revisión de imágenes antes de instalar la migración de borradores", async () => {
   const result = await findImageReferences(clientWith({}, "category_drafts", 100, "PGRST205"), path);
   assert.equal(result.total, 0);
+  await assert.rejects(findImageReferences(clientWith({}, "category_drafts", 100, "PGRST205"), path, { allowMissingOptional: false }));
+});
+
+function deletionClient({ tables = {}, failingTable, errorCode, info, removed, removeError } = {}) {
+  const client = clientWith(tables, failingTable, 100, errorCode);
+  const calls = [];
+  client.storage = {
+    from(bucket) {
+      assert.equal(bucket, "catalog-images");
+      return {
+        async info(requested) {
+          assert.equal(requested, path);
+          return info || { data: { id: "file-id", lastModified: "2026-12-29T10:00:00Z", version: "v1" }, error: null };
+        },
+        async remove(paths) {
+          calls.push(paths);
+          return { data: removed ?? [{ id: "file-id", name: path }], error: removeError || null };
+        },
+      };
+    },
+  };
+  return { client, calls };
+}
+
+const version = { id: "file-id", modifiedAt: "2026-12-29T10:00:00Z", version: "v1" };
+
+test("solo elimina la imagen revisada después de una confirmación y una búsqueda completa", async () => {
+  const { client, calls } = deletionClient();
+  assert.deepEqual(await imageVersion(client, path), version);
+  assert.equal(await deleteUnusedImage(client, path, version, "on"), "deleted");
+  assert.deepEqual(calls, [[path]]);
+});
+
+test("no elimina sin confirmación, con rutas inválidas, referencias o revisión incompleta", async () => {
+  const plain = deletionClient();
+  assert.equal(await deleteUnusedImage(plain.client, path, version, null), "invalid");
+  assert.equal(await deleteUnusedImage(plain.client, "../content/prueba-123.webp", version, "on"), "invalid");
+  assert.deepEqual(plain.calls, []);
+  const inUse = deletionClient({ tables: { category_drafts: [{ category_id: "cat", content: { image: path } }] } });
+  assert.equal(await deleteUnusedImage(inUse.client, path, version, "on"), "in_use");
+  assert.deepEqual(inUse.calls, []);
+  for (const code of ["42501", "PGRST205"]) {
+    const failed = deletionClient({ failingTable: "category_drafts", errorCode: code });
+    assert.equal(await deleteUnusedImage(failed.client, path, version, "on"), "review_failed");
+    assert.deepEqual(failed.calls, []);
+  }
+});
+
+test("rechaza un archivo sustituido o no verificable y no afirma éxito sin confirmación de Storage", async () => {
+  for (const info of [
+    { data: { id: "other", lastModified: version.modifiedAt, version: "v1" }, error: null },
+    { data: { id: version.id, lastModified: version.modifiedAt, version: "v2" }, error: null },
+    { data: null, error: new Error("sin acceso") },
+  ]) {
+    const changed = deletionClient({ info });
+    assert.equal(await deleteUnusedImage(changed.client, path, version, "on"), "changed");
+    assert.deepEqual(changed.calls, []);
+  }
+  const empty = deletionClient({ removed: [] });
+  assert.equal(await deleteUnusedImage(empty.client, path, version, "on"), "unconfirmed");
+  const failure = deletionClient({ removeError: new Error("falló") });
+  assert.equal(await deleteUnusedImage(failure.client, path, version, "on"), "unconfirmed");
 });
